@@ -1,0 +1,5 @@
+# Machine-generated Flutter platform files: keep them in the repository,
+# but exclude them from GitHub language statistics.
+**/generated_plugin_registrant.*  linguist-generated=true
+**/generated_plugins.cmake        linguist-generated=true
+**/CMakeLists.txt                 linguist-generated=true
