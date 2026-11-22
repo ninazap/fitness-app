@@ -53,6 +53,13 @@ flutter build apk --release
 - Изображения упражнений: Wikimedia Commons (CC0/Public Domain/CC BY/CC BY-SA) и StockSnap.io (CC0). Авторы, лицензии и ссылки на страницы файлов — [docs/IMAGE-LICENSES.md](docs/IMAGE-LICENSES.md).
 - Тексты техники и программы тренировок — авторские.
 
+## Ветки
+
+- `main` — основная разработка конечного продукта.
+- `mvp` — замороженная демонстрационная версия (тег `mvp-1.0.0`).
+
+Подробнее: [docs/branches.md](docs/branches.md).
+
 ## Документы
 
 - [ТЗ на MVP](../docs/TZ-fitness-app-MVP.md)
