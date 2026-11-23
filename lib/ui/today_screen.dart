@@ -24,6 +24,11 @@ class TodayScreen extends StatelessWidget {
     final rec = app.recommendation;
     final checkin = app.todayCheckin;
 
+    if (rec != null) {
+      // Shadow-лог: одно решение на контекст (ТЗ FR-REC-02/03).
+      WidgetsBinding.instance.addPostFrameCallback((_) => app.logRecommendation(rec));
+    }
+
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(title: const Text('Твой тренер')),

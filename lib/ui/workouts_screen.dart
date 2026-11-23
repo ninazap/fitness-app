@@ -24,6 +24,9 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
   Widget build(BuildContext context) {
     final app = context.watch<AppState>();
     final rec = app.recommendation;
+    if (rec != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => app.logRecommendation(rec));
+    }
 
     var workouts = app.catalog.where((w) {
       if (equipmentFilter == 'none') return w.equipment.isEmpty;

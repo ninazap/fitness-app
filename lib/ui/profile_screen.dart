@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../app_state.dart';
+import '../recommendation.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -116,6 +118,9 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 18),
+          const SectionTitle('ML-стенд (синтетика)'),
+          _mlCard(context, app),
+          const SizedBox(height: 18),
           const SectionTitle('Данные'),
           CardBox(
             child: Column(
@@ -165,6 +170,66 @@ class ProfileScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _mlCard(BuildContext context, AppState app) {
+    final policy = app.policy;
+    final last = app.decisions.isEmpty ? null : app.decisions.first;
+    String armLabel(String arm) => armInfo[arm]?.title ?? arm;
+    return CardBox(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text('Политика', style: secondary)),
+              Text(
+                policy == null
+                    ? 'не загружена — работают правила'
+                    : 'v${policy.version} · ${policy.checksum.substring(0, 19)}…',
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Shadow-режим: пользователю показываются решения правил, скоры политики '
+            'только пишутся в лог. Артефакт обучен на синтетических данных стенда.',
+            style: secondary,
+          ),
+          if (last != null) ...[
+            const Divider(height: 18),
+            Text('Последнее решение (${last.date})',
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+            const SizedBox(height: 4),
+            Text(
+              'Правила: ${armLabel(last.chosenArm)}'
+              '${last.policyChosenArm == null ? '' : ' · тень: ${armLabel(last.policyChosenArm!)}'}',
+              style: secondary,
+            ),
+          ],
+          const Divider(height: 18),
+          Row(
+            children: [
+              Expanded(child: Text('Решений в логе: ${app.decisions.length}', style: secondary)),
+              TextButton.icon(
+                onPressed: () => _copyDecisions(context, app),
+                icon: const Icon(Icons.copy, size: 16),
+                label: const Text('Скопировать JSON'),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _copyDecisions(BuildContext context, AppState app) async {
+    await Clipboard.setData(ClipboardData(text: app.exportDecisionsJson()));
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Лог решений скопирован в буфер обмена')),
     );
   }
 

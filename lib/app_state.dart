@@ -5,7 +5,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'models.dart';
+import 'decision_log.dart';
 import 'persistence.dart';
+import 'policy.dart';
 import 'recommendation.dart';
 import 'session_planner.dart';
 
@@ -26,6 +28,11 @@ class AppState extends ChangeNotifier {
   List<SessionData> sessions = [];
   Set<String> favorites = {};
   List<String> recentExerciseIds = [];
+
+  /// Политика из assets/policy.json. null — работаем на правилах (fallback).
+  PolicyArtifact? policy;
+  List<DecisionEntry> decisions = [];
+  String? _lastDecisionKey;
 
   final Map<String, List<Exercise>> _plans = {};
   String? _plansDay;
@@ -50,6 +57,7 @@ class AppState extends ChangeNotifier {
       final data = decodeState(saved);
       if (data != null) _apply(data);
     }
+    policy = await PolicyArtifact.load();
     ready = true;
     notifyListeners();
   }
@@ -80,6 +88,9 @@ class AppState extends ChangeNotifier {
 
     favorites = (data['favorites'] as List? ?? []).cast<String>().toSet();
     recentExerciseIds = (data['recentExercises'] as List? ?? []).cast<String>();
+    decisions = (data['decisions'] as List? ?? [])
+        .map((entry) => DecisionEntry.fromJson(entry as Map<String, dynamic>))
+        .toList();
   }
 
   Map<String, dynamic> toJson() => {
@@ -91,6 +102,7 @@ class AppState extends ChangeNotifier {
         'sessions': sessions.map((s) => s.toJson()).toList(),
         'favorites': favorites.toList(),
         'recentExercises': recentExerciseIds,
+        'decisions': decisions.map((entry) => entry.toJson()).toList(),
       };
 
   void _persist() {
@@ -279,6 +291,129 @@ class AppState extends ChangeNotifier {
     _persist();
   }
 
+  // ---------- ML-стенд: политика, shadow-режим, лог решений ----------
+
+  int? get daysSinceLastSession {
+    final completed = sessions.where((s) => s.status == 'completed').toList();
+    if (completed.isEmpty) return null;
+    final last = completed.map((s) => s.finished).reduce((a, b) => a.isAfter(b) ? a : b);
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final day = DateTime(last.year, last.month, last.day);
+    final days = today.difference(day).inDays;
+    return days < 0 ? 0 : days;
+  }
+
+  /// Контекст для признаков политики (null, пока нет данных цикла).
+  PolicyContext? get currentPolicyContext {
+    if (!hasCycleData) return null;
+    final checkin = todayCheckin;
+    return PolicyContext(
+      phase: phase,
+      cycleDay: currentDay ?? 1,
+      cycleLength: cycleLength,
+      pain: checkin.pain,
+      mood: checkin.mood,
+      energy: checkin.energy,
+      stress: checkin.stress,
+      sleep: checkin.sleep,
+      delayed: delayedDays,
+      sessionToday: hadSessionToday,
+      daysSinceSession: daysSinceLastSession,
+      checkinPresent: !checkin.isEmpty,
+    );
+  }
+
+  /// Скоры политики для того же контекста: shadow-режим, ТЗ FR-REC-03.
+  ShadowDecision? shadowFor(Recommendation rec) {
+    final artifact = policy;
+    final context = currentPolicyContext;
+    if (artifact == null || context == null) return null;
+    final features = policyFeatures(context);
+    return ShadowDecision(
+      chosenArm: artifact.choose(features, rec.allowedArms),
+      scores: artifact.scores(features),
+      policyVersion: artifact.version,
+    );
+  }
+
+  /// Записать решение рекомендателя в локальный лог (один раз на контекст).
+  void logRecommendation(Recommendation rec) {
+    final context = currentPolicyContext;
+    if (context == null) return;
+    final shadow = shadowFor(rec);
+    final contextJson = <String, dynamic>{
+      'phase': context.phase,
+      'cycle_day': context.cycleDay,
+      'cycle_length': context.cycleLength,
+      'pain': context.pain,
+      'mood': context.mood,
+      'energy': context.energy,
+      'stress': context.stress,
+      'sleep': context.sleep,
+      'delayed': context.delayed,
+      'session_today': context.sessionToday,
+      'days_since_session': context.daysSinceSession,
+      'checkin_present': context.checkinPresent,
+      'level': level,
+      'equipment': equipment.toList(),
+    };
+    final key = '${dateKey(DateTime.now())}|${jsonEncode(contextJson)}|${policy?.version}|${rec.arm}';
+    if (key == _lastDecisionKey) return;
+    _lastDecisionKey = key;
+
+    decisions.insert(
+      0,
+      DecisionEntry(
+        id: '${DateTime.now().microsecondsSinceEpoch}-${decisions.length}',
+        date: dateKey(DateTime.now()),
+        mode: shadow == null ? 'rules' : 'shadow',
+        context: contextJson,
+        allowedArms: rec.allowedArms,
+        chosenArm: rec.arm,
+        policyChosenArm: shadow?.chosenArm,
+        scores: shadow?.scores ?? rec.scores,
+        source: 'rules',
+        policyVersion: policy?.version,
+        filtersVersion: policy?.filtersVersion ?? 1,
+        propensity: 1.0,
+      ),
+    );
+    if (decisions.length > 2000) decisions.removeLast();
+    notifyListeners();
+    _persist();
+  }
+
+  /// Экспорт лога для офлайн-обучения (JSON совместим с ingest_app_logs.py).
+  String exportDecisionsJson() => const JsonEncoder.withIndent('  ').convert({
+        'schema': 1,
+        'exported_at': DateTime.now().toUtc().toIso8601String(),
+        'policy_version': policy?.version,
+        'filters_version': policy?.filtersVersion ?? 1,
+        'decisions': decisions.map((entry) => entry.toJson()).toList(),
+      });
+
+  void _attachSessionOutcome({
+    required bool completed,
+    required int rpe,
+    required int completedExercises,
+    required int totalExercises,
+  }) {
+    final today = dateKey(DateTime.now());
+    for (var i = 0; i < decisions.length; i++) {
+      final entry = decisions[i];
+      if (entry.date != today || entry.session != null) continue;
+      decisions[i] = entry.withSession({
+        'completed': completed,
+        'rpe': rpe,
+        'completed_exercises': completedExercises,
+        'total_exercises': totalExercises,
+      });
+      _persist();
+      return;
+    }
+  }
+
   // ---------- тренировки ----------
   bool get hadSessionToday => sessions.any((s) =>
       s.status == 'completed' && sameDay(s.finished, DateTime.now()));
@@ -381,6 +516,12 @@ class AppState extends ChangeNotifier {
       ),
     );
     recentExerciseIds = [...ids, ...recentExerciseIds].take(30).toList();
+    _attachSessionOutcome(
+      completed: completed,
+      rpe: rpe,
+      completedExercises: completedExercises,
+      totalExercises: plan?.length ?? workout.exercises.length,
+    );
     notifyListeners();
     _persist();
   }
@@ -433,6 +574,8 @@ class AppState extends ChangeNotifier {
     checkins = {};
     sessions = [];
     favorites = {};
+    decisions = [];
+    _lastDecisionKey = null;
     notifyListeners();
   }
 }
