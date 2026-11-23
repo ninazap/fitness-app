@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "exported_at": "2026-11-23T06:45:26.066472Z",
+  "policy_version": 1,
+  "filters_version": 1,
+  "decisions": [
+    {
+      "id": "1795416326048339-0",
+      "date": "2026-11-23",
+      "mode": "shadow",
+      "context": {
+        "phase": "follicular",
+        "cycle_day": 14,
+        "cycle_length": 28,
+        "pain": 2,
+        "mood": 7,
+        "energy": 3,
+        "stress": 3,
+        "sleep": 7.5,
+        "delayed": 0,
+        "session_today": false,
+        "days_since_session": null,
+        "checkin_present": true,
+        "level": "intermediate",
+        "equipment": [
+          "none"
+        ]
+      },
+      "allowed_arms": [
+        "recovery",
+        "mobility",
+        "light_strength_lower",
+        "cardio_moderate",
+        "full_body_intense"
+      ],
+      "chosen_arm": "light_strength_lower",
+      "policy_chosen_arm": "cardio_moderate",
+      "scores": {
+        "recovery": 0.5507493590048715,
+        "mobility": 0.7309987047822669,
+        "light_strength_lower": 0.967733804892536,
+        "cardio_moderate": 1.0520969305280925,
+        "strength": 0.952805057921829,
+        "full_body_intense": 0.7635156212826044
+      },
+      "source": "rules",
+      "policy_version": 1,
+      "filters_version": 1,
+      "propensity": 1.0,
+      "session": {
+        "completed": true,
+        "rpe": 5,
+        "completed_exercises": 4,
+        "total_exercises": 4
+      }
+    }
+  ]
+}
