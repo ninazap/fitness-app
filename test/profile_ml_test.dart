@@ -1,5 +1,6 @@
 import 'package:fitness_app/app_state.dart';
 import 'package:fitness_app/models.dart';
+import 'package:fitness_app/persistence.dart';
 import 'package:fitness_app/ui/profile_screen.dart';
 import 'package:fitness_app/ui/theme.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +12,10 @@ void main() {
 
   testWidgets('профиль показывает блок ML-стенда с загруженной политикой', (tester) async {
     final app = AppState();
-    await tester.runAsync(() => app.init());
+    await tester.runAsync(() async {
+      await Store.clear();
+      await app.init();
+    });
     app.onboarded = true;
     app.name = 'Тест';
     app.periods = [
@@ -44,7 +48,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('ML-стенд (синтетика)'), findsOneWidget);
-    expect(find.text('Скопировать JSON'), findsOneWidget);
+    expect(find.text('JSON'), findsOneWidget);
     expect(find.textContaining('v${app.policy!.version}'), findsOneWidget);
     expect(find.textContaining('Решений в логе: 1'), findsOneWidget);
   });

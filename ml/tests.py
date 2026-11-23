@@ -16,7 +16,7 @@ import numpy as np
 import env
 import policy_io
 from bandit_baseline import LinUCB
-from ingest_app_logs import reward_from_session, validate
+from ingest_app_logs import reward_from_entry, reward_from_session, validate
 from policy_io import FEATURES, ARMS
 
 ROOT = Path(__file__).parent
@@ -245,6 +245,19 @@ class IngestTest(unittest.TestCase):
         self.assertIsNotNone(reward)
         self.assertAlmostEqual(reward, 0.55 + 0.25 + 0.20)
         self.assertIsNone(reward_from_session({"chosen_arm": "strength", "session": None}))
+
+    def test_final_outcome_reward_is_preferred(self):
+        entry = {
+            "chosen_arm": "strength",
+            "session": {"completed": True, "rpe": 6, "completed_exercises": 5, "total_exercises": 5},
+            "outcome": {"followed": True, "final": True, "reward": 0.73,
+                        "parts": {"completion": 0.45, "rpe": 0.20, "wellbeing": 0.08},
+                        "next_day": {"pain_delta": 1}},
+        }
+        self.assertEqual(reward_from_entry(entry), 0.73)
+        pending = {"chosen_arm": "strength", "session": entry["session"],
+                   "outcome": {"followed": True, "final": False, "reward": None}}
+        self.assertIsNotNone(reward_from_entry(pending))
 
     def test_validate_app_export(self):
         path = ROOT / "results" / "app_decisions.json"

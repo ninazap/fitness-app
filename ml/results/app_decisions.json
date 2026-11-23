@@ -1,27 +1,32 @@
 {
   "schema": 1,
-  "exported_at": "2026-11-23T06:45:26.066472Z",
+  "exported_at": "2026-11-23T18:05:53.125733Z",
   "policy_version": 1,
   "filters_version": 1,
+  "rec_mode": "shadow",
+  "consent_version": 0,
+  "cycle_regularity": "unknown",
   "decisions": [
     {
-      "id": "1795416326048339-0",
-      "date": "2026-11-23",
+      "id": "e2e-1",
+      "date": "2026-11-22",
       "mode": "shadow",
       "context": {
-        "phase": "follicular",
-        "cycle_day": 14,
+        "phase": "luteal",
+        "cycle_day": 20,
         "cycle_length": 28,
-        "pain": 2,
-        "mood": 7,
+        "pain": 3,
+        "mood": 6,
         "energy": 3,
         "stress": 3,
-        "sleep": 7.5,
+        "sleep": 7.0,
         "delayed": 0,
         "session_today": false,
-        "days_since_session": null,
+        "days_since_session": 2,
         "checkin_present": true,
         "level": "intermediate",
+        "goal": "tone",
+        "cycle_regularity": "unknown",
         "equipment": [
           "none"
         ]
@@ -29,19 +34,14 @@
       "allowed_arms": [
         "recovery",
         "mobility",
-        "light_strength_lower",
-        "cardio_moderate",
-        "full_body_intense"
+        "strength"
       ],
-      "chosen_arm": "light_strength_lower",
-      "policy_chosen_arm": "cardio_moderate",
+      "chosen_arm": "strength",
+      "policy_chosen_arm": "strength",
       "scores": {
-        "recovery": 0.5507493590048715,
-        "mobility": 0.7309987047822669,
-        "light_strength_lower": 0.967733804892536,
-        "cardio_moderate": 1.0520969305280925,
-        "strength": 0.952805057921829,
-        "full_body_intense": 0.7635156212826044
+        "recovery": 0.4,
+        "mobility": 0.45,
+        "strength": 0.6
       },
       "source": "rules",
       "policy_version": 1,
@@ -49,9 +49,25 @@
       "propensity": 1.0,
       "session": {
         "completed": true,
-        "rpe": 5,
-        "completed_exercises": 4,
-        "total_exercises": 4
+        "rpe": 6,
+        "completed_exercises": 5,
+        "total_exercises": 5
+      },
+      "outcome": {
+        "followed": true,
+        "final": true,
+        "reward": 1.0,
+        "parts": {
+          "completion": 0.45,
+          "rpe": 0.2,
+          "wellbeing": 0.35
+        },
+        "next_day": {
+          "pain_delta": -1,
+          "mood_delta": 1,
+          "energy_delta": 0,
+          "checkin": true
+        }
       }
     }
   ]

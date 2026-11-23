@@ -25,7 +25,7 @@ Flutter нужен только для приложения.
 cd ml-stand          # в репозитории приложения эта папка называется ml/
 python run_all.py            # полный прогон, 35–90 с (зависит от машины), exit 0 = гейт PASS
 python run_all.py --quick    # быстрый прогон для отладки
-python tests.py -v           # 22 юнит-теста стенда
+python tests.py -v           # 23 юнит-теста стенда
 ```
 
 Всё детерминировано (`--seed 42`): повторный прогон даёт те же метрики,
@@ -88,8 +88,12 @@ ingest_app_logs.py          лог из приложения → датасет 
 * **Офлайн-обучение работает.** Артефакт, обученный только по 15 000
   логам с propensities, даёт 0.8267 и 3.06% потерь — лучший безопасный
   результат на отложенных профилях.
-* **Приём лога приложения.** 1 решение из shadow-лога приложения,
-  с исходом сессии, 0 ошибок схемы, `ready_for_training = true`.
+* **Приём лога приложения.** Лог из shadow-режима приложения принимается
+  тренером (`ingest_app_logs.py`): контекст, allowed/chosen arm, скоры,
+  версии, propensity, сессия и финальный `outcome` с наградой. Если
+  `outcome.final = true`, награда берётся из приложения (учитывает
+  самочувствие следующего дня); старый формат без outcome считается по
+  формуле completion+RPE.
 
 Независимая проверка (`results/independent_eval.json`): Cohen's kappa
 0.854, recall 0.915, precision 0.910, specificity 0.940; маска не
@@ -164,7 +168,7 @@ SHA-256 по сырым байтам payload (см. `lib/policy.dart`), поэт
 | `ingest_app_logs.py` | приём лога приложения и продуктовая награда |
 | `plots.py` | SVG-графики без matplotlib |
 | `run_all.py` | один прогон + гейт PASS/FAIL |
-| `tests.py` | 22 юнит-теста |
+| `tests.py` | 23 юнит-теста |
 | `logs/collection.jsonl.gz` | ε-greedy логи с propensities |
 | `artifacts/policy.json` | артефакт §7.8 (копия — `assets/policy.json` приложения) |
 | `fixtures/policy_fixtures.json` | 72 контекста для сверки Dart↔Python |

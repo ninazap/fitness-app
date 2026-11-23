@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../app_state.dart';
+import '../consent.dart';
 import '../recommendation.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -84,6 +85,16 @@ class ProfileScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 18),
+          const SectionTitle('Цель'),
+          Wrap(
+            children: [
+              _goal(app, 'Форма и тонус', 'tone'),
+              _goal(app, 'Сила', 'strength'),
+              _goal(app, 'Больше энергии', 'energy'),
+              _goal(app, 'Здоровье и настроение', 'health'),
+            ],
+          ),
+          const SizedBox(height: 18),
           const SectionTitle('Профиль'),
           CardBox(
             child: Column(
@@ -128,10 +139,40 @@ class ProfileScreen extends StatelessWidget {
               children: [
                 const Text(
                   'Всё хранится только на этом устройстве: без аккаунта и без интернета. '
-                  'Удаление приложения удаляет данные.',
+                  'Выгрузка — только по вашей команде, файл сохраняется в «Загрузки».',
                   style: secondary,
                 ),
+                const Divider(height: 18),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: Text('Согласие на обработку данных о здоровье', style: secondary)),
+                    Text(
+                      consentStatusText(consentedAt: app.consentedAt, version: app.consentVersion),
+                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                      textAlign: TextAlign.right,
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () => _exportLog(context, app),
+                    icon: const Icon(Icons.file_download_outlined, size: 18),
+                    label: const Text('Сохранить лог решений'),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () => _exportData(context, app),
+                    icon: const Icon(Icons.save_alt, size: 18),
+                    label: const Text('Сохранить копию данных'),
+                  ),
+                ),
+                const SizedBox(height: 8),
                 SizedBox(
                   width: double.infinity,
                   child: OutlinedButton(
@@ -161,7 +202,7 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 12),
           const Center(
             child: Text(
-              'Твой тренер · MVP 1.0.0\n'
+              'Твой тренер · 1.1.0 (бета)\n'
               'Фото: Wikimedia Commons (CC BY / CC BY-SA), StockSnap (CC0)\n'
               'Лицензии и авторы — docs/IMAGE-LICENSES.md',
               style: caption,
@@ -177,6 +218,7 @@ class ProfileScreen extends StatelessWidget {
     final policy = app.policy;
     final last = app.decisions.isEmpty ? null : app.decisions.first;
     String armLabel(String arm) => armInfo[arm]?.title ?? arm;
+    final outcome = last?.outcome;
     return CardBox(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -186,17 +228,42 @@ class ProfileScreen extends StatelessWidget {
               Expanded(child: Text('Политика', style: secondary)),
               Text(
                 policy == null
-                    ? 'не загружена — работают правила'
+                    ? 'не загружена — доступны правила'
                     : 'v${policy.version} · ${policy.checksum.substring(0, 19)}…',
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
             ],
           ),
           const SizedBox(height: 8),
-          const Text(
-            'Shadow-режим: пользователю показываются решения правил, скоры политики '
-            'только пишутся в лог. Артефакт обучен на синтетических данных стенда.',
+          Text(
+            switch (app.recMode) {
+              'policy' => 'Политика выбирает тип нагрузки. Режим включён вручную: '
+                  'артефакт обучен на синтетике, его нельзя считать проверенным врачом.',
+              'shadow' => 'Тень: пользователю показываются правила, скоры политики '
+                  'пишутся в лог для будущего обучения.',
+              _ => 'Правила: политика в выборе не участвует.',
+            },
             style: secondary,
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            children: [
+              ChipTag(
+                label: 'Правила',
+                selected: app.recMode == 'rules',
+                onTap: () => _setMode(context, app, 'rules'),
+              ),
+              ChipTag(
+                label: 'Тень',
+                selected: app.recMode == 'shadow',
+                onTap: () => _setMode(context, app, 'shadow'),
+              ),
+              ChipTag(
+                label: 'Политика',
+                selected: app.recMode == 'policy',
+                onTap: policy == null ? null : () => _setMode(context, app, 'policy'),
+              ),
+            ],
           ),
           if (last != null) ...[
             const Divider(height: 18),
@@ -204,10 +271,19 @@ class ProfileScreen extends StatelessWidget {
                 style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
             const SizedBox(height: 4),
             Text(
-              'Правила: ${armLabel(last.chosenArm)}'
+              'Показано: ${armLabel(last.chosenArm)}'
               '${last.policyChosenArm == null ? '' : ' · тень: ${armLabel(last.policyChosenArm!)}'}',
               style: secondary,
             ),
+            if (outcome != null && outcome['final'] == true)
+              Text(
+                outcome['followed'] == true
+                    ? 'Исход: награда ${(outcome['reward'] as num).toStringAsFixed(2)}'
+                    : 'Исход: рекомендацию не взяли',
+                style: secondary,
+              )
+            else if (last.session != null)
+              const Text('Исход: ждём чек-ин следующего дня', style: secondary),
           ],
           const Divider(height: 18),
           Row(
@@ -216,11 +292,64 @@ class ProfileScreen extends StatelessWidget {
               TextButton.icon(
                 onPressed: () => _copyDecisions(context, app),
                 icon: const Icon(Icons.copy, size: 16),
-                label: const Text('Скопировать JSON'),
+                label: const Text('JSON'),
               ),
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  Future<void> _setMode(BuildContext context, AppState app, String mode) async {
+    if (mode == 'policy') {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Включить политику?'),
+          content: const Text(
+            'Политика обучена на синтетических данных и не проверена врачом. '
+            'Включайте её только после пилота, независимой проверки безопасности '
+            'и согласования с гинекологом.',
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Отмена')),
+            TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Включить', style: TextStyle(color: Colors.red)),
+            ),
+          ],
+        ),
+      );
+      if (ok != true) return;
+    }
+    final error = app.setRecMode(mode);
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(error ?? 'Режим: ${app.recModeLabel}')),
+    );
+  }
+
+  Future<void> _exportLog(BuildContext context, AppState app) async {
+    final path = await app.exportDecisionsToDownloads();
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(path == null
+            ? 'Не удалось сохранить файл на этом устройстве'
+            : 'Лог сохранён: $path'),
+      ),
+    );
+  }
+
+  Future<void> _exportData(BuildContext context, AppState app) async {
+    final path = await app.exportAllDataToDownloads();
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(path == null
+            ? 'Не удалось сохранить файл на этом устройстве'
+            : 'Копия данных сохранена: $path'),
       ),
     );
   }
@@ -241,6 +370,14 @@ class ProfileScreen extends StatelessWidget {
         SizedBox(width: 74, child: Center(child: Text(value, style: const TextStyle(fontWeight: FontWeight.bold)))),
         IconButton(onPressed: onPlus, icon: const Icon(Icons.add_circle_outline, size: 22)),
       ],
+    );
+  }
+
+  Widget _goal(AppState app, String label, String value) {
+    return ChipTag(
+      label: label,
+      selected: app.goal == value,
+      onTap: () => app.updateProfile(newGoal: value),
     );
   }
 
@@ -299,7 +436,10 @@ class ProfileScreen extends StatelessWidget {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Удалить все данные?'),
-        content: const Text('Пропадут цикл, чек-ины, история и избранное. Отменить это нельзя.'),
+        content: const Text(
+          'Пропадут цикл, чек-ины, история, лог решений и согласие. '
+          'Отменить это нельзя. Если нужна копия — сначала сохраните данные.',
+        ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Отмена')),
           TextButton(

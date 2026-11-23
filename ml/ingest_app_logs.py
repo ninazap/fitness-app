@@ -4,12 +4,14 @@
 же формате, что и синтетический сборщик, а этот скрипт проверяет схему,
 считает продуктовую награду по исходу сессии и готовит датасет.
 
-Формула награды (продуктовая, не медицинская):
+Формат приложения (schema 1): на каждое решение — контекст, allowed_arms,
+chosen_arm, скоры, версии, propensity, session и outcome. Если outcome
+финальный (`final: true`), награда берётся из него: приложение считает её
+с учётом самочувствия следующего дня. Для старых логов без outcome
+работает прежняя формула:
   reward = 0.55 * доля выполненных упражнений
          + 0.25 * (тренировка завершена)
          + 0.20 * попадание RPE в целевой диапазон arm
-Для менструальной/лютеиновой боли и следующего дня награда уточняется
-отдельным модулем после беты; в стенде используется эта версия.
 """
 
 from __future__ import annotations
@@ -50,6 +52,21 @@ def reward_from_session(entry: dict) -> float | None:
     return round(min(1.0, max(0.0, reward)), 6)
 
 
+def reward_from_entry(entry: dict) -> float | None:
+    """Приоритет — финальная награда, посчитанная в приложении.
+
+    Приложение считает награду с учётом самочувствия следующего дня и
+    помечает её `outcome.final = true`. Если такого поля нет (старый лог
+    или исход ещё не финальный), используем прежнюю формулу по сессии.
+    """
+    outcome = entry.get("outcome")
+    if isinstance(outcome, dict) and outcome.get("final") is True:
+        reward = outcome.get("reward")
+        if isinstance(reward, (int, float)):
+            return round(float(reward), 6)
+    return reward_from_session(entry)
+
+
 def validate(export: dict) -> tuple[list[dict], list[str]]:
     errors: list[str] = []
     if export.get("schema") != 1:
@@ -76,6 +93,12 @@ def validate(export: dict) -> tuple[list[dict], list[str]]:
             errors.append(f"{prefix}: нет allowed_arms")
         elif entry.get("chosen_arm") not in allowed:
             errors.append(f"{prefix}: chosen_arm не входит в allowed_arms")
+        outcome = entry.get("outcome")
+        if outcome is not None:
+            if not isinstance(outcome, dict):
+                errors.append(f"{prefix}: outcome должен быть объектом")
+            elif outcome.get("final") is True and not isinstance(outcome.get("reward"), (int, float)):
+                errors.append(f"{prefix}: финальный outcome без числовой reward")
         if errors:
             continue
         valid.append(
@@ -88,11 +111,13 @@ def validate(export: dict) -> tuple[list[dict], list[str]]:
                 "policy_chosen_arm": entry.get("policy_chosen_arm"),
                 "scores": entry.get("scores"),
                 "source": entry.get("source"),
+                "mode": entry.get("mode"),
                 "policy_version": entry.get("policy_version"),
                 "filters_version": entry.get("filters_version"),
                 "propensity": float(entry.get("propensity", 1.0)),
                 "session": entry.get("session"),
-                "reward": reward_from_session(entry),
+                "outcome": outcome,
+                "reward": reward_from_entry(entry),
             }
         )
     return valid, errors
@@ -111,7 +136,12 @@ def main(argv: list[str] | None = None) -> int:
     export = json.loads(path.read_text(encoding="utf-8"))
     valid, errors = validate(export)
     with_reward = [entry for entry in valid if entry["reward"] is not None]
+    final_outcomes = [
+        entry for entry in valid if isinstance(entry.get("outcome"), dict) and entry["outcome"].get("final") is True
+    ]
+    followed = [entry for entry in final_outcomes if entry["outcome"].get("followed") is True]
     arm_counts = Counter(entry["chosen_arm"] for entry in valid)
+    mode_counts = Counter(str(entry.get("mode")) for entry in valid)
     reward_mean = (
         round(sum(entry["reward"] for entry in with_reward) / len(with_reward), 5) if with_reward else None
     )
@@ -120,9 +150,13 @@ def main(argv: list[str] | None = None) -> int:
         "source": str(path),
         "received_at": datetime.now(timezone.utc).isoformat(),
         "policy_version": export.get("policy_version"),
+        "rec_mode": export.get("rec_mode"),
         "decisions": len(valid),
         "with_session_outcome": len(with_reward),
         "without_session_outcome": len(valid) - len(with_reward),
+        "final_outcomes": len(final_outcomes),
+        "followed_decisions": len(followed),
+        "mode_counts": dict(mode_counts),
         "arm_counts": {arm: arm_counts[arm] for arm in ARMS},
         "reward_mean": reward_mean,
         "errors": errors,

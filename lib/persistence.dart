@@ -39,4 +39,22 @@ class Store {
       // no-op
     }
   }
+
+  /// Сохранить JSON в «Загрузки» телефона (Android MediaStore).
+  ///
+  /// Возвращает путь/имя сохранённого файла либо null, если платформа
+  /// недоступна (тесты, веб) или запись не удалась. Никакой сети:
+  /// файл остаётся на устройстве, пока пользователь сам его не передаст.
+  static Future<String?> export(String json, {required String fileName}) async {
+    try {
+      return await _channel.invokeMethod<String>('export', {
+        'data': json,
+        'name': fileName,
+      });
+    } on MissingPluginException {
+      return null;
+    } on PlatformException {
+      return null;
+    }
+  }
 }

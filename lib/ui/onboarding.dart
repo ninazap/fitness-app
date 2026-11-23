@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../app_state.dart';
+import '../consent.dart';
 import '../models.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -22,6 +23,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   int cycleLength = 28;
   int periodLength = 5;
   String level = 'beginner';
+  String goal = 'tone';
   final Set<String> equipment = {'none'};
 
   @override
@@ -42,6 +44,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           periodLen: periodLength,
           trainingLevel: level,
           userEquipment: equipment,
+          trainingGoal: goal,
+          consented: consent,
         );
   }
 
@@ -144,8 +148,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     _line('Тренировки: что выполняли и насколько тяжело'),
                     const SizedBox(height: 8),
                     const Text(
-                      'Данные нужны, чтобы подбирать нагрузку. Они не передаются в интернет '
-                      'и удаляются вместе с приложением или кнопкой «Удалить все данные».',
+                      'Данные нужны, чтобы подбирать нагрузку. Они хранятся только '
+                      'на этом устройстве, не передаются в интернет и удаляются вместе '
+                      'с приложением или кнопкой «Удалить все данные».',
                       style: secondary,
                     ),
                     const SizedBox(height: 12),
@@ -154,13 +159,28 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
               ),
               const SizedBox(height: 12),
+              CardBox(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(kConsentTitle, style: h3),
+                    const SizedBox(height: 8),
+                    const Text(kConsentText, style: secondary),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
               CheckboxListTile(
                 value: consent,
                 onChanged: (v) => setState(() => consent = v ?? false),
                 contentPadding: EdgeInsets.zero,
                 controlAffinity: ListTileControlAffinity.leading,
                 activeColor: AppColors.primary,
-                title: const Text('Согласен(-на) на обработку данных о здоровье', style: TextStyle(fontSize: 14)),
+                title: Text(
+                  'Мне 18+, я прочитал(-а) и принимаю согласие на обработку '
+                  'данных о здоровье (версия $kConsentVersion)',
+                  style: const TextStyle(fontSize: 14),
+                ),
               ),
               const DisclaimerBox(),
             ],
@@ -253,10 +273,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   _equipmentChip('Коврик', 'mat'),
                 ],
               ),
+              const SizedBox(height: 16),
+              const Text('Цель', style: h3),
+              const SizedBox(height: 8),
+              Wrap(
+                children: [
+                  _goalChip('Форма и тонус', 'tone'),
+                  _goalChip('Сила', 'strength'),
+                  _goalChip('Больше энергии', 'energy'),
+                  _goalChip('Здоровье и настроение', 'health'),
+                ],
+              ),
             ],
           ),
         );
     }
+  }
+
+  Widget _goalChip(String label, String value) {
+    return ChipTag(
+      label: label,
+      selected: goal == value,
+      onTap: () => setState(() => goal = value),
+    );
   }
 
   Widget _equipmentChip(String label, String value) {

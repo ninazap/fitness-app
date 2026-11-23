@@ -1,14 +1,17 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'consent.dart';
 import 'models.dart';
 import 'decision_log.dart';
 import 'persistence.dart';
 import 'policy.dart';
 import 'recommendation.dart';
+import 'reward.dart';
 import 'session_planner.dart';
 
 class AppState extends ChangeNotifier {
@@ -19,7 +22,15 @@ class AppState extends ChangeNotifier {
   String name = '';
   String level = 'beginner';
   String ageBand = '25-34';
+  String goal = 'tone';
   Set<String> equipment = {'none'};
+
+  /// Согласие на обработку данных о здоровье (версия текста и дата).
+  int consentVersion = 0;
+  String? consentedAt;
+
+  /// Режим рекомендателя: rules | shadow | policy (ТЗ FR-REC-05).
+  String recMode = 'shadow';
 
   int cycleLength = 28;
   int periodLength = 5;
@@ -58,6 +69,12 @@ class AppState extends ChangeNotifier {
       if (data != null) _apply(data);
     }
     policy = await PolicyArtifact.load();
+    if (policy == null) {
+      recMode = 'rules';
+    } else if (!const ['rules', 'shadow', 'policy'].contains(recMode)) {
+      recMode = 'shadow';
+    }
+    refreshDecisionOutcomes();
     ready = true;
     notifyListeners();
   }
@@ -68,8 +85,15 @@ class AppState extends ChangeNotifier {
     name = profile['name'] as String? ?? '';
     level = profile['level'] as String? ?? 'beginner';
     ageBand = profile['ageBand'] as String? ?? '25-34';
+    goal = profile['goal'] as String? ?? 'tone';
     final eq = profile['equipment'] as List?;
     equipment = eq == null ? {'none'} : eq.cast<String>().toSet();
+
+    final consent = data['consent'] as Map<String, dynamic>? ?? {};
+    consentVersion = (consent['version'] as num?)?.toInt() ?? 0;
+    consentedAt = consent['at'] as String?;
+    final savedMode = data['recMode'] as String?;
+    if (savedMode != null) recMode = savedMode;
 
     final cycle = data['cycle'] as Map<String, dynamic>? ?? {};
     cycleLength = cycle['length'] as int? ?? 28;
@@ -95,7 +119,15 @@ class AppState extends ChangeNotifier {
 
   Map<String, dynamic> toJson() => {
         'onboarded': onboarded,
-        'profile': {'name': name, 'level': level, 'ageBand': ageBand, 'equipment': equipment.toList()},
+        'profile': {
+          'name': name,
+          'level': level,
+          'ageBand': ageBand,
+          'goal': goal,
+          'equipment': equipment.toList(),
+        },
+        'consent': {'version': consentVersion, 'at': consentedAt},
+        'recMode': recMode,
         'cycle': {'length': cycleLength, 'periodLength': periodLength},
         'periods': periods.map((p) => p.toJson()).toList(),
         'checkins': checkins.map((k, v) => MapEntry(k, v.toJson())),
@@ -125,26 +157,60 @@ class AppState extends ChangeNotifier {
     required int periodLen,
     required String trainingLevel,
     required Set<String> userEquipment,
+    String? trainingGoal,
+    bool consented = false,
   }) {
     name = userName.trim().isEmpty ? 'Пользователь' : userName.trim();
     cycleLength = length;
     periodLength = periodLen;
     level = trainingLevel;
+    goal = trainingGoal ?? goal;
     equipment = userEquipment.isEmpty ? {'none'} : userEquipment;
+    if (consented) {
+      consentVersion = kConsentVersion;
+      consentedAt = DateTime.now().toUtc().toIso8601String();
+    }
     periods = [PeriodEntry(start: dateKey(lastPeriodStart), end: dateKey(lastPeriodStart.add(Duration(days: periodLen - 1))))];
     onboarded = true;
     notifyListeners();
     _persist();
   }
 
-  void updateProfile({String? newName, String? newLevel, Set<String>? newEquipment, String? newAgeBand}) {
+  void updateProfile({
+    String? newName,
+    String? newLevel,
+    Set<String>? newEquipment,
+    String? newAgeBand,
+    String? newGoal,
+  }) {
     if (newName != null && newName.trim().isNotEmpty) name = newName.trim();
     if (newLevel != null) level = newLevel;
     if (newEquipment != null) equipment = newEquipment.isEmpty ? {'none'} : newEquipment;
     if (newAgeBand != null) ageBand = newAgeBand;
+    if (newGoal != null) goal = newGoal;
     notifyListeners();
     _persist();
   }
+
+  bool get consentGiven => consentedAt != null && consentVersion >= kConsentVersion;
+
+  /// Смена режима рекомендателя. Политику нельзя включить без артефакта.
+  String? setRecMode(String mode) {
+    if (!const ['rules', 'shadow', 'policy'].contains(mode)) {
+      return 'Неизвестный режим';
+    }
+    if (mode == 'policy' && policy == null) return 'Политика не загружена';
+    recMode = mode;
+    notifyListeners();
+    _persist();
+    return null;
+  }
+
+  String get recModeLabel => switch (recMode) {
+        'policy' => 'политика',
+        'shadow' => 'тень',
+        _ => 'правила',
+      };
 
   void setCycleSettings({int? length, int? newPeriodLength}) {
     if (length != null) cycleLength = length.clamp(21, 45);
@@ -186,6 +252,27 @@ class AppState extends ChangeNotifier {
   }
 
   int get effectiveCycleLength => avgCycleLength ?? cycleLength;
+
+  /// Регулярность по истории: разброс последних длин циклов ≤ 3 дней.
+  String get cycleRegularity {
+    final starts = periods.map((p) => p.startDate).toList()..sort();
+    if (starts.length < 3) return 'unknown';
+    final gaps = <int>[];
+    for (var i = 1; i < starts.length; i++) {
+      final diff = DateTime(starts[i].year, starts[i].month, starts[i].day)
+          .difference(DateTime(starts[i - 1].year, starts[i - 1].month, starts[i - 1].day))
+          .inDays;
+      if (diff >= 15 && diff <= 60) gaps.add(diff);
+    }
+    if (gaps.length < 2) return 'unknown';
+    var smallest = gaps.first;
+    var largest = gaps.first;
+    for (final gap in gaps) {
+      smallest = math.min(smallest, gap);
+      largest = math.max(largest, gap);
+    }
+    return largest - smallest <= 3 ? 'regular' : 'irregular';
+  }
 
   int? get avgCycleLength {
     if (periods.length < 3) return null;
@@ -287,6 +374,8 @@ class AppState extends ChangeNotifier {
 
   void updateCheckin(DateTime date, Checkin value) {
     checkins[dateKey(date)] = value;
+    // Чек-ин следующего дня финализирует награду вчерашнего решения.
+    refreshDecisionOutcomes();
     notifyListeners();
     _persist();
   }
@@ -356,9 +445,13 @@ class AppState extends ChangeNotifier {
       'days_since_session': context.daysSinceSession,
       'checkin_present': context.checkinPresent,
       'level': level,
+      'age_band': ageBand,
+      'goal': goal,
+      'cycle_regularity': cycleRegularity,
       'equipment': equipment.toList(),
     };
-    final key = '${dateKey(DateTime.now())}|${jsonEncode(contextJson)}|${policy?.version}|${rec.arm}';
+    final key =
+        '${dateKey(DateTime.now())}|${jsonEncode(contextJson)}|${policy?.version}|${recMode}|${rec.arm}';
     if (key == _lastDecisionKey) return;
     _lastDecisionKey = key;
 
@@ -367,13 +460,13 @@ class AppState extends ChangeNotifier {
       DecisionEntry(
         id: '${DateTime.now().microsecondsSinceEpoch}-${decisions.length}',
         date: dateKey(DateTime.now()),
-        mode: shadow == null ? 'rules' : 'shadow',
+        mode: recMode,
         context: contextJson,
         allowedArms: rec.allowedArms,
         chosenArm: rec.arm,
         policyChosenArm: shadow?.chosenArm,
         scores: shadow?.scores ?? rec.scores,
-        source: 'rules',
+        source: recMode == 'policy' ? 'policy' : 'rules',
         policyVersion: policy?.version,
         filtersVersion: policy?.filtersVersion ?? 1,
         propensity: 1.0,
@@ -390,8 +483,56 @@ class AppState extends ChangeNotifier {
         'exported_at': DateTime.now().toUtc().toIso8601String(),
         'policy_version': policy?.version,
         'filters_version': policy?.filtersVersion ?? 1,
+        'rec_mode': recMode,
+        'consent_version': consentVersion,
+        'cycle_regularity': cycleRegularity,
         'decisions': decisions.map((entry) => entry.toJson()).toList(),
       });
+
+  /// Полная копия данных для пользователя (включая здоровье — только по
+  /// его явному действию, файл остаётся на устройстве).
+  String exportAllDataJson() => const JsonEncoder.withIndent('  ').convert({
+        'schema': 1,
+        'exported_at': DateTime.now().toUtc().toIso8601String(),
+        'consent': {'version': consentVersion, 'at': consentedAt},
+        'state': toJson(),
+      });
+
+  Future<String?> exportDecisionsToDownloads() => Store.export(
+        exportDecisionsJson(),
+        fileName: 'tvoytrener-decisions-${dateKey(DateTime.now())}.json',
+      );
+
+  Future<String?> exportAllDataToDownloads() => Store.export(
+        exportAllDataJson(),
+        fileName: 'tvoytrener-data-${dateKey(DateTime.now())}.json',
+      );
+
+  /// Пересчитать исходы решений: сессия + чек-ин следующего дня.
+  /// Вызывается при старте, после чек-ина и вручную из профиля.
+  bool refreshDecisionOutcomes({DateTime? now}) {
+    final at = now ?? DateTime.now();
+    var changed = false;
+    for (var i = 0; i < decisions.length; i++) {
+      final entry = decisions[i];
+      if (entry.outcome != null && entry.outcome!['final'] == true) continue;
+      final outcome = outcomeFor(
+        date: entry.date,
+        chosenArm: entry.chosenArm,
+        session: entry.session,
+        checkins: checkins,
+        now: at,
+      );
+      if (outcome == null) continue;
+      decisions[i] = entry.withOutcome(outcome.toJson());
+      changed = true;
+    }
+    if (changed) {
+      notifyListeners();
+      _persist();
+    }
+    return changed;
+  }
 
   void _attachSessionOutcome({
     required bool completed,
@@ -424,7 +565,7 @@ class AppState extends ChangeNotifier {
 
   Recommendation? get recommendation {
     if (!hasCycleData || catalog.isEmpty) return null;
-    return recommend(
+    final base = recommend(
       catalog: catalog,
       phase: phase,
       cycleDay: currentDay ?? 1,
@@ -435,6 +576,35 @@ class AppState extends ChangeNotifier {
       equipment: equipment,
       delayedDays: delayedDays,
       today: DateTime.now(),
+    );
+    if (recMode != 'policy') return base;
+
+    // Эксплуатация политики: arm выбирает артефакт, тренировка — из каталога.
+    final shadow = shadowFor(base);
+    final arm = shadow?.chosenArm;
+    if (shadow == null || arm == null) return base;
+    final candidates = catalog
+        .where((w) =>
+            w.arm == arm &&
+            w.equipment.every(equipment.contains) &&
+            (w.phases.contains(phase) || w.phases.contains('any')))
+        .toList();
+    if (candidates.isEmpty) return base;
+    final now = DateTime.now();
+    final rnd = math.Random(now.year * 10000 + now.month * 100 + now.day);
+    final workout = candidates[rnd.nextInt(candidates.length)];
+    return Recommendation(
+      arm: arm,
+      workout: workout,
+      allowedArms: base.allowedArms,
+      scores: shadow.scores,
+      reasons: [
+        ...base.reasons,
+        'Источник: политика v${policy!.version} (включена вручную в профиле)',
+      ],
+      filters: base.filters,
+      hadSessionToday: base.hadSessionToday,
+      confidenceLow: base.confidenceLow,
     );
   }
 
@@ -567,7 +737,11 @@ class AppState extends ChangeNotifier {
     onboarded = false;
     name = '';
     level = 'beginner';
+    goal = 'tone';
     equipment = {'none'};
+    consentVersion = 0;
+    consentedAt = null;
+    recMode = policy == null ? 'rules' : 'shadow';
     cycleLength = 28;
     periodLength = 5;
     periods = [];

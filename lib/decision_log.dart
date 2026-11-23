@@ -17,6 +17,7 @@ class DecisionEntry {
   final int filtersVersion;
   final double propensity;
   final Map<String, dynamic>? session;
+  final Map<String, dynamic>? outcome;
 
   const DecisionEntry({
     required this.id,
@@ -32,9 +33,10 @@ class DecisionEntry {
     required this.filtersVersion,
     required this.propensity,
     this.session,
+    this.outcome,
   });
 
-  DecisionEntry withSession(Map<String, dynamic> outcome) => DecisionEntry(
+  DecisionEntry withSession(Map<String, dynamic> outcomeSession) => DecisionEntry(
         id: id,
         date: date,
         mode: mode,
@@ -47,7 +49,25 @@ class DecisionEntry {
         policyVersion: policyVersion,
         filtersVersion: filtersVersion,
         propensity: propensity,
-        session: outcome,
+        session: outcomeSession,
+        outcome: outcome,
+      );
+
+  DecisionEntry withOutcome(Map<String, dynamic> newOutcome) => DecisionEntry(
+        id: id,
+        date: date,
+        mode: mode,
+        context: context,
+        allowedArms: allowedArms,
+        chosenArm: chosenArm,
+        policyChosenArm: policyChosenArm,
+        scores: scores,
+        source: source,
+        policyVersion: policyVersion,
+        filtersVersion: filtersVersion,
+        propensity: propensity,
+        session: session,
+        outcome: newOutcome,
       );
 
   Map<String, dynamic> toJson() => {
@@ -64,6 +84,7 @@ class DecisionEntry {
         'filters_version': filtersVersion,
         'propensity': propensity,
         'session': session,
+        'outcome': outcome,
       };
 
   factory DecisionEntry.fromJson(Map<String, dynamic> json) => DecisionEntry(
@@ -81,5 +102,6 @@ class DecisionEntry {
         filtersVersion: (json['filters_version'] as num?)?.toInt() ?? 1,
         propensity: (json['propensity'] as num?)?.toDouble() ?? 1.0,
         session: (json['session'] as Map?)?.cast<String, dynamic>(),
+        outcome: (json['outcome'] as Map?)?.cast<String, dynamic>(),
       );
 }
