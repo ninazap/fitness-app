@@ -41,13 +41,13 @@ void main() {
 
     // Блок ниже первого экрана — доскролливаем список.
     await tester.scrollUntilVisible(
-      find.text('ML-стенд (демо-политика)'),
+      find.text('ML-стенд (активная политика)'),
       400,
       scrollable: find.byType(Scrollable).first,
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('ML-стенд (демо-политика)'), findsOneWidget);
+    expect(find.text('ML-стенд (активная политика)'), findsOneWidget);
     expect(find.text('JSON'), findsOneWidget);
     expect(find.textContaining('v${app.policy!.version}'), findsOneWidget);
     expect(find.textContaining('Решений в логе: 1'), findsOneWidget);

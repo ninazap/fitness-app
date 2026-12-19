@@ -11,7 +11,7 @@ void main() {
     final app = AppState();
     await app.init();
     expect(app.policy, isNotNull);
-    expect(app.recMode, 'policy', reason: 'демо-сборка 1.2.0 стартует с активной политикой');
+    expect(app.recMode, 'policy', reason: 'пилотная сборка 1.3.0 стартует с активной политикой');
 
     app.onboarded = true;
     app.level = 'intermediate';

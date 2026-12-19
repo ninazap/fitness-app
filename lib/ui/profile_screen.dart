@@ -129,7 +129,7 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 18),
-          const SectionTitle('ML-стенд (демо-политика)'),
+          const SectionTitle('ML-стенд (активная политика)'),
           _mlCard(context, app),
           const SizedBox(height: 18),
           const SectionTitle('Данные'),
@@ -202,7 +202,7 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 12),
           const Center(
             child: Text(
-              'Твой тренер · 1.2.0 (демо-политика)\n'
+              'Твой тренер · 1.3.0 (активная политика)\n'
               'Фото: Wikimedia Commons (CC BY / CC BY-SA), StockSnap (CC0)\n'
               'Лицензии и авторы — docs/IMAGE-LICENSES.md',
               style: caption,
@@ -237,7 +237,7 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             switch (app.recMode) {
-              'policy' => 'Политика выбирает тип нагрузки (активная демо-сборка 1.2.0). '
+              'policy' => 'Политика выбирает тип нагрузки (пилотная сборка 1.3.0). '
                   'Модель обучена на синтетических демо-данных пилота 63×30; не проверена врачом как клиническое средство.',
               'shadow' => 'Тень: пользователю показываются правила, скоры политики '
                   'пишутся в лог для будущего обучения.',
@@ -308,7 +308,7 @@ class ProfileScreen extends StatelessWidget {
         builder: (context) => AlertDialog(
           title: const Text('Включить политику?'),
           content: const Text(
-            'Это демо-сборка 1.2.0: политика обучена на синтетических демо-данных '
+            'Это пилотная сборка 1.3.0: политика обучена на синтетических демо-данных '
             'пилота (63 участницы × 30 дней) и не проверена врачом как клиническое '
             'средство. Включение политики меняет способ выбора нагрузки.',
           ),

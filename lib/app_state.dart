@@ -30,7 +30,7 @@ class AppState extends ChangeNotifier {
   String? consentedAt;
 
   /// Режим рекомендателя: rules | shadow | policy (ТЗ FR-REC-05).
-  /// Демо-сборка 1.2.0: по умолчанию активная политика, обученная на демо-данных пилота.
+  /// Пилотная сборка 1.3.0: по умолчанию активная политика, обученная на демо-данных пилота.
   String recMode = 'policy';
 
   int cycleLength = 28;
@@ -73,7 +73,7 @@ class AppState extends ChangeNotifier {
     if (policy == null) {
       recMode = 'rules';
     } else if (recMode == 'shadow') {
-      // Демо-сборка 1.2.0: старое сохранённое «тень» переводим в активную политику.
+      // Пилотная сборка 1.3.0: старое сохранённое «тень» переводим в активную политику.
       recMode = 'policy';
     } else if (!const ['rules', 'shadow', 'policy'].contains(recMode)) {
       recMode = 'policy';
@@ -604,7 +604,7 @@ class AppState extends ChangeNotifier {
       scores: shadow.scores,
       reasons: [
         ...base.reasons,
-        'Источник: политика v${policy!.version} (демо-сборка 1.2.0)',
+        'Источник: политика v${policy!.version} (пилотная сборка 1.3.0)',
       ],
       filters: base.filters,
       hadSessionToday: base.hadSessionToday,
