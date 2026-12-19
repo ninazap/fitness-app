@@ -11,7 +11,7 @@ void main() {
     final app = AppState();
     await app.init();
     expect(app.policy, isNotNull);
-    expect(app.recMode, 'shadow');
+    expect(app.recMode, 'policy', reason: 'демо-сборка 1.2.0 стартует с активной политикой');
 
     app.onboarded = true;
     app.level = 'intermediate';
@@ -28,12 +28,16 @@ void main() {
     app.checkins.clear();
     app.updateCheckin(today, Checkin(sleep: 7.5, stress: 3, energy: 3, pain: 2, mood: 7));
 
+    final activeRec = app.recommendation;
+    expect(activeRec, isNotNull);
+    expect(activeRec!.allowedArms, contains(activeRec.arm));
+
+    app.setRecMode('rules');
     final rulesRec = app.recommendation;
     expect(rulesRec, isNotNull);
     final shadow = app.shadowFor(rulesRec!);
     expect(shadow?.chosenArm, isNotNull);
-
-    app.setRecMode('rules');
+    expect(activeRec.arm, shadow!.chosenArm, reason: 'активный режим выбирает arm политики');
     expect(app.recommendation!.arm, rulesRec.arm);
 
     app.setRecMode('shadow');

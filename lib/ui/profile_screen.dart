@@ -129,7 +129,7 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 18),
-          const SectionTitle('ML-стенд (синтетика)'),
+          const SectionTitle('ML-стенд (демо-политика)'),
           _mlCard(context, app),
           const SizedBox(height: 18),
           const SectionTitle('Данные'),
@@ -202,7 +202,7 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 12),
           const Center(
             child: Text(
-              'Твой тренер · 1.1.0 (бета)\n'
+              'Твой тренер · 1.2.0 (демо-политика)\n'
               'Фото: Wikimedia Commons (CC BY / CC BY-SA), StockSnap (CC0)\n'
               'Лицензии и авторы — docs/IMAGE-LICENSES.md',
               style: caption,
@@ -237,8 +237,8 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             switch (app.recMode) {
-              'policy' => 'Политика выбирает тип нагрузки. Режим включён вручную: '
-                  'артефакт обучен на синтетике, его нельзя считать проверенным врачом.',
+              'policy' => 'Политика выбирает тип нагрузки (активная демо-сборка 1.2.0). '
+                  'Модель обучена на синтетических демо-данных пилота 63×30; не проверена врачом как клиническое средство.',
               'shadow' => 'Тень: пользователю показываются правила, скоры политики '
                   'пишутся в лог для будущего обучения.',
               _ => 'Правила: политика в выборе не участвует.',
@@ -272,7 +272,7 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               'Показано: ${armLabel(last.chosenArm)}'
-              '${last.policyChosenArm == null ? '' : ' · тень: ${armLabel(last.policyChosenArm!)}'}',
+              '${last.policyChosenArm == null || last.policyChosenArm == last.chosenArm ? '' : ' · политика: ${armLabel(last.policyChosenArm!)}'}',
               style: secondary,
             ),
             if (outcome != null && outcome['final'] == true)
@@ -308,9 +308,9 @@ class ProfileScreen extends StatelessWidget {
         builder: (context) => AlertDialog(
           title: const Text('Включить политику?'),
           content: const Text(
-            'Политика обучена на синтетических данных и не проверена врачом. '
-            'Включайте её только после пилота, независимой проверки безопасности '
-            'и согласования с гинекологом.',
+            'Это демо-сборка 1.2.0: политика обучена на синтетических демо-данных '
+            'пилота (63 участницы × 30 дней) и не проверена врачом как клиническое '
+            'средство. Включение политики меняет способ выбора нагрузки.',
           ),
           actions: [
             TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Отмена')),

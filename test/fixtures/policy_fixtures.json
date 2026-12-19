@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "artifact_checksum": "sha256:fa2b9854255b7886992ecf2d9a7bcd6b2f817d45af61e2388f040706b4530dd6",
+  "artifact_checksum": "sha256:1491a3f1445ff4825fe3456800f98323542a1b6a70e5ae8dbcbeefade0749084",
   "feature_schema_version": 1,
   "filters_version": 1,
   "cases": [
@@ -46,14 +46,14 @@
         "cardio_moderate"
       ],
       "scores": {
-        "recovery": 0.4187886368,
-        "mobility": 0.5450468112,
-        "light_strength_lower": 0.8180113,
-        "cardio_moderate": 0.9142620355,
-        "strength": 1.0083910983,
-        "full_body_intense": 0.9155318623
+        "recovery": 0.3160600839,
+        "mobility": 1.0291986881,
+        "light_strength_lower": 0.5409844621,
+        "cardio_moderate": 0.6637641316,
+        "strength": 0.6752045438,
+        "full_body_intense": 0.6802765309
       },
-      "chosen_arm": "cardio_moderate"
+      "chosen_arm": "mobility"
     },
     {
       "context": {
@@ -94,12 +94,12 @@
         "recovery"
       ],
       "scores": {
-        "recovery": 1.0426955682,
-        "mobility": 1.1753009396,
-        "light_strength_lower": 1.1641814615,
-        "cardio_moderate": 1.0340257881,
-        "strength": 0.6115509436,
-        "full_body_intense": 0.3369403983
+        "recovery": 0.6388118118,
+        "mobility": 0.6179133506,
+        "light_strength_lower": 0.6319243168,
+        "cardio_moderate": 0.9046875356,
+        "strength": 0.3429688841,
+        "full_body_intense": -0.09077779
       },
       "chosen_arm": "recovery"
     },
@@ -144,14 +144,14 @@
         "light_strength_lower"
       ],
       "scores": {
-        "recovery": 0.7396992948,
-        "mobility": 0.8855121478,
-        "light_strength_lower": 1.0318364551,
-        "cardio_moderate": 1.0713914576,
-        "strength": 0.8523403311,
-        "full_body_intense": 0.6467487791
+        "recovery": 0.7749191731,
+        "mobility": 0.6332308084,
+        "light_strength_lower": 0.6226009248,
+        "cardio_moderate": 0.802573426,
+        "strength": 0.4843495845,
+        "full_body_intense": 0.2108177653
       },
-      "chosen_arm": "light_strength_lower"
+      "chosen_arm": "recovery"
     },
     {
       "context": {
@@ -194,14 +194,14 @@
         "light_strength_lower"
       ],
       "scores": {
-        "recovery": 0.9935186224,
-        "mobility": 1.0889849968,
-        "light_strength_lower": 1.0123389281,
-        "cardio_moderate": 0.954163481,
-        "strength": 0.5289751526,
-        "full_body_intense": 0.2611057639
+        "recovery": 0.6970167763,
+        "mobility": 0.6340812309,
+        "light_strength_lower": 0.863168263,
+        "cardio_moderate": 0.5607891062,
+        "strength": 0.0017037552,
+        "full_body_intense": -0.206122764
       },
-      "chosen_arm": "mobility"
+      "chosen_arm": "light_strength_lower"
     },
     {
       "context": {
@@ -245,12 +245,12 @@
         "cardio_moderate"
       ],
       "scores": {
-        "recovery": 0.5407592132,
-        "mobility": 0.7218763637,
-        "light_strength_lower": 0.9831494258,
-        "cardio_moderate": 1.0509738184,
-        "strength": 0.9659454367,
-        "full_body_intense": 0.7796788037
+        "recovery": 0.5399675426,
+        "mobility": 0.5536382725,
+        "light_strength_lower": 0.6720392674,
+        "cardio_moderate": 0.8879834649,
+        "strength": 0.7458446569,
+        "full_body_intense": 0.4492227484
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -296,14 +296,14 @@
         "cardio_moderate"
       ],
       "scores": {
-        "recovery": 0.4815337478,
-        "mobility": 0.5947651959,
-        "light_strength_lower": 0.83807491,
-        "cardio_moderate": 0.9145739434,
-        "strength": 0.9473479794,
-        "full_body_intense": 0.8367493804
+        "recovery": 0.3122513911,
+        "mobility": 0.8936404404,
+        "light_strength_lower": 0.5060877135,
+        "cardio_moderate": 0.6590531744,
+        "strength": 0.4425607751,
+        "full_body_intense": 0.5320659475
       },
-      "chosen_arm": "cardio_moderate"
+      "chosen_arm": "mobility"
     },
     {
       "context": {
@@ -347,12 +347,12 @@
         "cardio_moderate"
       ],
       "scores": {
-        "recovery": 0.6915593527,
-        "mobility": 0.8467630627,
-        "light_strength_lower": 1.0066776256,
-        "cardio_moderate": 1.0626752784,
-        "strength": 0.8915636335,
-        "full_body_intense": 0.6900822658
+        "recovery": 0.5510881534,
+        "mobility": 0.5831942542,
+        "light_strength_lower": 0.6147743262,
+        "cardio_moderate": 0.8148025153,
+        "strength": 0.5134630927,
+        "full_body_intense": 0.2400556145
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -398,14 +398,14 @@
         "cardio_moderate"
       ],
       "scores": {
-        "recovery": 0.9533509979,
-        "mobility": 1.0755125326,
-        "light_strength_lower": 1.1116240063,
-        "cardio_moderate": 1.0058106621,
-        "strength": 0.7125182654,
-        "full_body_intense": 0.4281359051
+        "recovery": 0.6496538957,
+        "mobility": 0.8029735037,
+        "light_strength_lower": 0.6201456169,
+        "cardio_moderate": 0.9735123371,
+        "strength": 0.3662171037,
+        "full_body_intense": -0.0014368865
       },
-      "chosen_arm": "light_strength_lower"
+      "chosen_arm": "cardio_moderate"
     },
     {
       "context": {
@@ -451,14 +451,14 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.8500815152,
-        "mobility": 0.997351929,
-        "light_strength_lower": 1.078491158,
-        "cardio_moderate": 1.0324860141,
-        "strength": 0.7797052807,
-        "full_body_intense": 0.5339466841
+        "recovery": 0.5205153449,
+        "mobility": 0.6796882066,
+        "light_strength_lower": 0.6349496273,
+        "cardio_moderate": 0.9101646897,
+        "strength": 0.5118428386,
+        "full_body_intense": 0.1285229829
       },
-      "chosen_arm": "light_strength_lower"
+      "chosen_arm": "cardio_moderate"
     },
     {
       "context": {
@@ -504,14 +504,14 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.9468040929,
-        "mobility": 1.0774746158,
-        "light_strength_lower": 1.1089679208,
-        "cardio_moderate": 1.0114900922,
-        "strength": 0.7088153878,
-        "full_body_intense": 0.4267350418
+        "recovery": 0.5347973919,
+        "mobility": 0.8289084401,
+        "light_strength_lower": 0.5840440431,
+        "cardio_moderate": 0.8533814859,
+        "strength": 0.295485952,
+        "full_body_intense": 0.0528841591
       },
-      "chosen_arm": "light_strength_lower"
+      "chosen_arm": "cardio_moderate"
     },
     {
       "context": {
@@ -553,12 +553,12 @@
         "mobility"
       ],
       "scores": {
-        "recovery": 0.7092462151,
-        "mobility": 0.8179292736,
-        "light_strength_lower": 0.8776462649,
-        "cardio_moderate": 0.9672419039,
-        "strength": 0.7631336665,
-        "full_body_intense": 0.5702297807
+        "recovery": 0.6705757522,
+        "mobility": 0.6806932445,
+        "light_strength_lower": 0.944525943,
+        "cardio_moderate": 0.5369224935,
+        "strength": 0.3850927869,
+        "full_body_intense": 0.1123297516
       },
       "chosen_arm": "mobility"
     },
@@ -606,14 +606,14 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.5806414419,
-        "mobility": 0.7477743752,
-        "light_strength_lower": 0.9704181769,
-        "cardio_moderate": 1.0289561633,
-        "strength": 0.9276986517,
-        "full_body_intense": 0.751853919
+        "recovery": 0.4344223087,
+        "mobility": 0.7093607728,
+        "light_strength_lower": 0.7219035968,
+        "cardio_moderate": 0.7929066015,
+        "strength": 0.8462010788,
+        "full_body_intense": 0.4592906576
       },
-      "chosen_arm": "cardio_moderate"
+      "chosen_arm": "strength"
     },
     {
       "context": {
@@ -659,14 +659,14 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.7575090319,
-        "mobility": 0.8892914486,
-        "light_strength_lower": 1.028229744,
-        "cardio_moderate": 0.9699226657,
-        "strength": 0.8107015191,
-        "full_body_intense": 0.5582978032
+        "recovery": 0.472686505,
+        "mobility": 0.9041743688,
+        "light_strength_lower": 0.6981572997,
+        "cardio_moderate": 0.9120925806,
+        "strength": 0.6267812428,
+        "full_body_intense": 0.2639837666
       },
-      "chosen_arm": "light_strength_lower"
+      "chosen_arm": "cardio_moderate"
     },
     {
       "context": {
@@ -712,14 +712,14 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.1727843271,
-        "mobility": 0.3256300425,
-        "light_strength_lower": 0.7357488628,
-        "cardio_moderate": 0.9798290582,
-        "strength": 1.1887053902,
-        "full_body_intense": 1.1718853692
+        "recovery": 0.4947415587,
+        "mobility": 0.7640820715,
+        "light_strength_lower": 0.5760570536,
+        "cardio_moderate": 0.65180433,
+        "strength": 0.8940647656,
+        "full_body_intense": 0.9057014197
       },
-      "chosen_arm": "strength"
+      "chosen_arm": "full_body_intense"
     },
     {
       "context": {
@@ -765,12 +765,12 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.6957899752,
-        "mobility": 0.8498758237,
-        "light_strength_lower": 1.0088962578,
-        "cardio_moderate": 1.060994913,
-        "strength": 0.8904364885,
-        "full_body_intense": 0.6908723786
+        "recovery": 0.5902349865,
+        "mobility": 0.6144235611,
+        "light_strength_lower": 0.6353794452,
+        "cardio_moderate": 0.8300211083,
+        "strength": 0.5768625757,
+        "full_body_intense": 0.2529690334
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -818,14 +818,14 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.7930933285,
-        "mobility": 0.9387587376,
-        "light_strength_lower": 1.0442317369,
-        "cardio_moderate": 1.0377911788,
-        "strength": 0.8266094055,
-        "full_body_intense": 0.592302057
+        "recovery": 0.573621223,
+        "mobility": 0.8057948919,
+        "light_strength_lower": 0.5713762431,
+        "cardio_moderate": 0.8129909698,
+        "strength": 0.4086385231,
+        "full_body_intense": 0.1451067945
       },
-      "chosen_arm": "light_strength_lower"
+      "chosen_arm": "cardio_moderate"
     },
     {
       "context": {
@@ -870,12 +870,12 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.8581259471,
-        "mobility": 0.9446278709,
-        "light_strength_lower": 0.9313794884,
-        "cardio_moderate": 0.9187813494,
-        "strength": 0.6639899799,
-        "full_body_intense": 0.3973524319
+        "recovery": 0.6598673751,
+        "mobility": 0.9195129278,
+        "light_strength_lower": 0.8489113568,
+        "cardio_moderate": 0.5814133565,
+        "strength": 0.105228719,
+        "full_body_intense": -0.0492957384
       },
       "chosen_arm": "mobility"
     },
@@ -919,12 +919,12 @@
         "mobility"
       ],
       "scores": {
-        "recovery": 0.4380195801,
-        "mobility": 0.5597238612,
-        "light_strength_lower": 0.7260951761,
-        "cardio_moderate": 0.8001911174,
-        "strength": 0.7756081688,
-        "full_body_intense": 0.6527118768
+        "recovery": 0.6478407818,
+        "mobility": 1.1028256002,
+        "light_strength_lower": 0.4637490522,
+        "cardio_moderate": 0.4811284921,
+        "strength": 0.5416894809,
+        "full_body_intense": 0.4028512057
       },
       "chosen_arm": "mobility"
     },
@@ -971,12 +971,12 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.6471594648,
-        "mobility": 0.7885136397,
-        "light_strength_lower": 0.9733847816,
-        "cardio_moderate": 1.0547061149,
-        "strength": 0.9284184806,
-        "full_body_intense": 0.7335190379
+        "recovery": 0.6027604711,
+        "mobility": 0.5753241383,
+        "light_strength_lower": 0.6520876463,
+        "cardio_moderate": 0.8405061695,
+        "strength": 0.5564192835,
+        "full_body_intense": 0.2760827628
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -1023,12 +1023,12 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.6881281683,
-        "mobility": 0.8548607427,
-        "light_strength_lower": 1.0181145741,
-        "cardio_moderate": 1.0777766655,
-        "strength": 0.8987099541,
-        "full_body_intense": 0.6953882459
+        "recovery": 0.5940166993,
+        "mobility": 0.6174688823,
+        "light_strength_lower": 0.5319372748,
+        "cardio_moderate": 0.7862705221,
+        "strength": 0.3762083671,
+        "full_body_intense": 0.189573784
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -1075,12 +1075,12 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.7048245132,
-        "mobility": 0.8573973144,
-        "light_strength_lower": 1.024932542,
-        "cardio_moderate": 1.0649955863,
-        "strength": 0.8478412237,
-        "full_body_intense": 0.6853755709
+        "recovery": 0.6602448498,
+        "mobility": 0.6583483702,
+        "light_strength_lower": 0.5132293,
+        "cardio_moderate": 0.7655736844,
+        "strength": 0.5017693572,
+        "full_body_intense": 0.1785099329
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -1124,12 +1124,12 @@
         "mobility"
       ],
       "scores": {
-        "recovery": 0.4488550097,
-        "mobility": 0.5961754514,
-        "light_strength_lower": 0.693375155,
-        "cardio_moderate": 0.8740863042,
-        "strength": 0.8032222701,
-        "full_body_intense": 0.6182709911
+        "recovery": 0.8904178387,
+        "mobility": 1.0215055926,
+        "light_strength_lower": 0.7647671141,
+        "cardio_moderate": 0.3811004865,
+        "strength": 0.4468431591,
+        "full_body_intense": 0.0311962187
       },
       "chosen_arm": "mobility"
     },
@@ -1176,12 +1176,12 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.4116374191,
-        "mobility": 0.6214864689,
-        "light_strength_lower": 0.9264043523,
-        "cardio_moderate": 1.0742860694,
-        "strength": 1.0685105343,
-        "full_body_intense": 0.9340294851
+        "recovery": 0.4390143447,
+        "mobility": 0.6882088592,
+        "light_strength_lower": 0.5968028517,
+        "cardio_moderate": 0.7789482792,
+        "strength": 0.8463634077,
+        "full_body_intense": 0.4886947002
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -1226,12 +1226,12 @@
         "light_strength_lower"
       ],
       "scores": {
-        "recovery": 0.8657128043,
-        "mobility": 0.9910636542,
-        "light_strength_lower": 1.0617901479,
-        "cardio_moderate": 1.0295769462,
-        "strength": 0.746790666,
-        "full_body_intense": 0.4875883193
+        "recovery": 0.4339072764,
+        "mobility": 0.4992890223,
+        "light_strength_lower": 0.5885930227,
+        "cardio_moderate": 0.8275793713,
+        "strength": 0.1769623847,
+        "full_body_intense": 0.0297271018
       },
       "chosen_arm": "light_strength_lower"
     },
@@ -1279,12 +1279,12 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.4370602361,
-        "mobility": 0.6126117709,
-        "light_strength_lower": 0.9092905059,
-        "cardio_moderate": 1.0329297112,
-        "strength": 1.0618647317,
-        "full_body_intense": 0.9060587133
+        "recovery": 0.5561870707,
+        "mobility": 0.8742832122,
+        "light_strength_lower": 0.6614239483,
+        "cardio_moderate": 0.8288681084,
+        "strength": 0.9115823256,
+        "full_body_intense": 0.5141904501
       },
       "chosen_arm": "strength"
     },
@@ -1328,12 +1328,12 @@
         "mobility"
       ],
       "scores": {
-        "recovery": 0.7418550016,
-        "mobility": 0.8790197007,
-        "light_strength_lower": 0.9123365596,
-        "cardio_moderate": 0.8864880247,
-        "strength": 0.6715384029,
-        "full_body_intense": 0.3889519588
+        "recovery": 0.7259746834,
+        "mobility": 0.8997177931,
+        "light_strength_lower": 0.532298148,
+        "cardio_moderate": 0.7529201324,
+        "strength": 0.3617823285,
+        "full_body_intense": -0.0218655252
       },
       "chosen_arm": "mobility"
     },
@@ -1381,12 +1381,12 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.6982071725,
-        "mobility": 0.85683373,
-        "light_strength_lower": 1.0166239512,
-        "cardio_moderate": 1.066698262,
-        "strength": 0.8927504397,
-        "full_body_intense": 0.6940873614
+        "recovery": 0.6493418675,
+        "mobility": 0.6615702543,
+        "light_strength_lower": 0.614917192,
+        "cardio_moderate": 0.8308594288,
+        "strength": 0.5715621293,
+        "full_body_intense": 0.2405832579
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -1434,14 +1434,14 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.6890968211,
-        "mobility": 0.834875874,
-        "light_strength_lower": 0.9969152877,
-        "cardio_moderate": 1.0371835769,
-        "strength": 0.9058584605,
-        "full_body_intense": 0.7005736196
+        "recovery": 0.5891438592,
+        "mobility": 0.855477698,
+        "light_strength_lower": 0.539111199,
+        "cardio_moderate": 0.8032510575,
+        "strength": 0.4605418458,
+        "full_body_intense": 0.230550903
       },
-      "chosen_arm": "cardio_moderate"
+      "chosen_arm": "mobility"
     },
     {
       "context": {
@@ -1483,14 +1483,14 @@
         "mobility"
       ],
       "scores": {
-        "recovery": 0.5850778302,
-        "mobility": 0.7157962131,
-        "light_strength_lower": 0.7693388653,
-        "cardio_moderate": 0.8873102186,
-        "strength": 0.6789266322,
-        "full_body_intense": 0.4615721381
+        "recovery": 1.0756343033,
+        "mobility": 0.7347102521,
+        "light_strength_lower": 0.8099101767,
+        "cardio_moderate": 0.4607348358,
+        "strength": 0.2965522174,
+        "full_body_intense": -0.0755302653
       },
-      "chosen_arm": "mobility"
+      "chosen_arm": "recovery"
     },
     {
       "context": {
@@ -1531,12 +1531,12 @@
         "recovery"
       ],
       "scores": {
-        "recovery": 0.6292031603,
-        "mobility": 0.8061535409,
-        "light_strength_lower": 1.0261141778,
-        "cardio_moderate": 1.0572687945,
-        "strength": 0.8831450267,
-        "full_body_intense": 0.683363465
+        "recovery": 0.5729667813,
+        "mobility": 0.50211782,
+        "light_strength_lower": 0.6750379329,
+        "cardio_moderate": 0.8354851325,
+        "strength": 0.6524160241,
+        "full_body_intense": 0.4025752585
       },
       "chosen_arm": "recovery"
     },
@@ -1584,14 +1584,14 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.5043047152,
-        "mobility": 0.6984731696,
-        "light_strength_lower": 0.9713330268,
-        "cardio_moderate": 1.0792256459,
-        "strength": 0.9847304321,
-        "full_body_intense": 0.8366044992
+        "recovery": 0.6612391434,
+        "mobility": 0.6478951302,
+        "light_strength_lower": 0.6479649924,
+        "cardio_moderate": 0.7837577183,
+        "strength": 0.8392187508,
+        "full_body_intense": 0.447920935
       },
-      "chosen_arm": "cardio_moderate"
+      "chosen_arm": "strength"
     },
     {
       "context": {
@@ -1637,12 +1637,12 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.6945654359,
-        "mobility": 0.8462938179,
-        "light_strength_lower": 1.0049065056,
-        "cardio_moderate": 1.0580595309,
-        "strength": 0.889307412,
-        "full_body_intense": 0.6893285228
+        "recovery": 0.5597096504,
+        "mobility": 0.5901553461,
+        "light_strength_lower": 0.6462666849,
+        "cardio_moderate": 0.8297822958,
+        "strength": 0.5799353102,
+        "full_body_intense": 0.2598272632
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -1688,12 +1688,12 @@
         "cardio_moderate"
       ],
       "scores": {
-        "recovery": 0.6168774427,
-        "mobility": 0.7731169374,
-        "light_strength_lower": 0.9818664759,
-        "cardio_moderate": 1.02895464,
-        "strength": 0.9007975139,
-        "full_body_intense": 0.7157732112
+        "recovery": 0.5849984307,
+        "mobility": 0.7263220432,
+        "light_strength_lower": 0.6768171593,
+        "cardio_moderate": 0.8357306071,
+        "strength": 0.7140165966,
+        "full_body_intense": 0.2909655327
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -1739,12 +1739,12 @@
         "cardio_moderate"
       ],
       "scores": {
-        "recovery": 0.639332644,
-        "mobility": 0.8166588811,
-        "light_strength_lower": 1.0229867835,
-        "cardio_moderate": 1.0527042993,
-        "strength": 0.8832393836,
-        "full_body_intense": 0.6872420276
+        "recovery": 0.6361991263,
+        "mobility": 0.686846947,
+        "light_strength_lower": 0.6104942466,
+        "cardio_moderate": 0.8258701182,
+        "strength": 0.6164643324,
+        "full_body_intense": 0.277881071
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -1790,12 +1790,12 @@
         "cardio_moderate"
       ],
       "scores": {
-        "recovery": 0.6895849103,
-        "mobility": 0.8455946635,
-        "light_strength_lower": 1.0059956595,
-        "cardio_moderate": 1.0638332377,
-        "strength": 0.8922671241,
-        "full_body_intense": 0.6898833228
+        "recovery": 0.5347586006,
+        "mobility": 0.5701828603,
+        "light_strength_lower": 0.6033618976,
+        "cardio_moderate": 0.8072478938,
+        "strength": 0.4815039487,
+        "full_body_intense": 0.2329566737
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -1841,12 +1841,12 @@
         "cardio_moderate"
       ],
       "scores": {
-        "recovery": 0.5945837202,
-        "mobility": 0.7457869177,
-        "light_strength_lower": 0.9461120367,
-        "cardio_moderate": 1.0490182859,
-        "strength": 0.987783786,
-        "full_body_intense": 0.8095849353
+        "recovery": 0.6105193709,
+        "mobility": 0.7973658952,
+        "light_strength_lower": 0.6090835491,
+        "cardio_moderate": 0.8489148766,
+        "strength": 0.6517683074,
+        "full_body_intense": 0.2581805058
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -1892,12 +1892,12 @@
         "cardio_moderate"
       ],
       "scores": {
-        "recovery": 0.663790018,
-        "mobility": 0.8128756025,
-        "light_strength_lower": 0.9969635887,
-        "cardio_moderate": 1.0669800585,
-        "strength": 0.9099004961,
-        "full_body_intense": 0.7294365562
+        "recovery": 0.7452856509,
+        "mobility": 0.6970579436,
+        "light_strength_lower": 0.5763430318,
+        "cardio_moderate": 0.8051060834,
+        "strength": 0.5296576228,
+        "full_body_intense": 0.2343799732
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -1940,12 +1940,12 @@
         "recovery"
       ],
       "scores": {
-        "recovery": 0.8415030424,
-        "mobility": 0.9580299093,
-        "light_strength_lower": 0.8874047606,
-        "cardio_moderate": 0.8647455606,
-        "strength": 0.4733557996,
-        "full_body_intense": 0.1933384997
+        "recovery": 1.0701776537,
+        "mobility": 0.7324174878,
+        "light_strength_lower": 0.8123158107,
+        "cardio_moderate": 0.5083646655,
+        "strength": 0.1205247358,
+        "full_body_intense": -0.278075046
       },
       "chosen_arm": "recovery"
     },
@@ -1991,12 +1991,12 @@
         "cardio_moderate"
       ],
       "scores": {
-        "recovery": 0.6631816696,
-        "mobility": 0.8227881092,
-        "light_strength_lower": 1.0158798264,
-        "cardio_moderate": 1.034860584,
-        "strength": 0.8592398175,
-        "full_body_intense": 0.6647520264
+        "recovery": 0.5910901983,
+        "mobility": 0.621504696,
+        "light_strength_lower": 0.7167157113,
+        "cardio_moderate": 0.863968695,
+        "strength": 0.7466873731,
+        "full_body_intense": 0.3175769443
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -2042,12 +2042,12 @@
         "cardio_moderate"
       ],
       "scores": {
-        "recovery": 0.6432622461,
-        "mobility": 0.814019055,
-        "light_strength_lower": 1.0181518217,
-        "cardio_moderate": 1.044250943,
-        "strength": 0.8798160482,
-        "full_body_intense": 0.6867164128
+        "recovery": 0.6314867524,
+        "mobility": 0.6833374874,
+        "light_strength_lower": 0.6660856287,
+        "cardio_moderate": 0.8496581019,
+        "strength": 0.720042041,
+        "full_body_intense": 0.3138280472
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -2094,12 +2094,12 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.5714200047,
-        "mobility": 0.7520714401,
-        "light_strength_lower": 0.9861694109,
-        "cardio_moderate": 1.0641254086,
-        "strength": 0.9263950425,
-        "full_body_intense": 0.771386952
+        "recovery": 0.5835940557,
+        "mobility": 0.5765917179,
+        "light_strength_lower": 0.7021014281,
+        "cardio_moderate": 0.8225894468,
+        "strength": 0.8497105378,
+        "full_body_intense": 0.3747047269
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -2146,12 +2146,12 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.327195168,
-        "mobility": 0.5266515724,
-        "light_strength_lower": 0.8719663996,
-        "cardio_moderate": 1.0655211801,
-        "strength": 1.1410093109,
-        "full_body_intense": 1.0209525799
+        "recovery": 0.4751573431,
+        "mobility": 0.7571156366,
+        "light_strength_lower": 0.6026380959,
+        "cardio_moderate": 0.7774147964,
+        "strength": 0.887350483,
+        "full_body_intense": 0.5351158885
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -2198,14 +2198,14 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.5540409581,
-        "mobility": 0.6665661016,
-        "light_strength_lower": 0.8789158928,
-        "cardio_moderate": 0.9200497744,
-        "strength": 0.8853170942,
-        "full_body_intense": 0.7682394799
+        "recovery": 0.418160467,
+        "mobility": 0.925557392,
+        "light_strength_lower": 0.5360059509,
+        "cardio_moderate": 0.6407957569,
+        "strength": 0.4917217921,
+        "full_body_intense": 0.5342661449
       },
-      "chosen_arm": "cardio_moderate"
+      "chosen_arm": "mobility"
     },
     {
       "context": {
@@ -2250,12 +2250,12 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.6344117201,
-        "mobility": 0.7713333534,
-        "light_strength_lower": 0.9675296171,
-        "cardio_moderate": 1.0572880143,
-        "strength": 0.9377773669,
-        "full_body_intense": 0.7479398831
+        "recovery": 0.6878771201,
+        "mobility": 0.6083015264,
+        "light_strength_lower": 0.6862911815,
+        "cardio_moderate": 0.8186363926,
+        "strength": 0.6222233039,
+        "full_body_intense": 0.3547070355
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -2302,12 +2302,12 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.5015435003,
-        "mobility": 0.6764566348,
-        "light_strength_lower": 0.9351357556,
-        "cardio_moderate": 1.0986440318,
-        "strength": 1.0457463065,
-        "full_body_intense": 0.9014195319
+        "recovery": 0.716341629,
+        "mobility": 0.6483960072,
+        "light_strength_lower": 0.6104585891,
+        "cardio_moderate": 0.7633194306,
+        "strength": 0.7105598314,
+        "full_body_intense": 0.425138139
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -2351,12 +2351,12 @@
         "mobility"
       ],
       "scores": {
-        "recovery": 1.0537492512,
-        "mobility": 1.1157507752,
-        "light_strength_lower": 1.0118698742,
-        "cardio_moderate": 0.9068470746,
-        "strength": 0.4955051778,
-        "full_body_intense": 0.2006000379
+        "recovery": 0.7223909411,
+        "mobility": 0.7257061871,
+        "light_strength_lower": 0.9633737011,
+        "cardio_moderate": 0.6787191148,
+        "strength": 0.1083748435,
+        "full_body_intense": -0.2005281898
       },
       "chosen_arm": "mobility"
     },
@@ -2403,12 +2403,12 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.5775634776,
-        "mobility": 0.7548037586,
-        "light_strength_lower": 0.9757658981,
-        "cardio_moderate": 1.032965808,
-        "strength": 0.9357346096,
-        "full_body_intense": 0.7537099529
+        "recovery": 0.3693389472,
+        "mobility": 0.6740410169,
+        "light_strength_lower": 0.6479266621,
+        "cardio_moderate": 0.8328910844,
+        "strength": 0.7168319001,
+        "full_body_intense": 0.3509194249
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -2455,12 +2455,12 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.621477248,
-        "mobility": 0.7824841317,
-        "light_strength_lower": 0.9913655975,
-        "cardio_moderate": 1.0088143418,
-        "strength": 0.9120668739,
-        "full_body_intense": 0.7028161746
+        "recovery": 0.4797485771,
+        "mobility": 0.8270566378,
+        "light_strength_lower": 0.6921978995,
+        "cardio_moderate": 0.8531318413,
+        "strength": 0.7752359156,
+        "full_body_intense": 0.4324447725
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -2506,12 +2506,12 @@
         "cardio_moderate"
       ],
       "scores": {
-        "recovery": 0.6849406839,
-        "mobility": 0.8411668653,
-        "light_strength_lower": 1.0022916771,
-        "cardio_moderate": 1.0644351571,
-        "strength": 0.8930560902,
-        "full_body_intense": 0.6886439024
+        "recovery": 0.4841412772,
+        "mobility": 0.5299613592,
+        "light_strength_lower": 0.5870623229,
+        "cardio_moderate": 0.7920768846,
+        "strength": 0.4195688364,
+        "full_body_intense": 0.2229894691
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -2557,12 +2557,12 @@
         "cardio_moderate"
       ],
       "scores": {
-        "recovery": 0.7411034607,
-        "mobility": 0.8932077535,
-        "light_strength_lower": 1.0306211467,
-        "cardio_moderate": 1.0639703518,
-        "strength": 0.8520711542,
-        "full_body_intense": 0.650269081
+        "recovery": 0.6733619041,
+        "mobility": 0.6799157204,
+        "light_strength_lower": 0.6377854885,
+        "cardio_moderate": 0.7965466533,
+        "strength": 0.5805623963,
+        "full_body_intense": 0.2338516736
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -2605,12 +2605,12 @@
         "recovery"
       ],
       "scores": {
-        "recovery": 0.8868191529,
-        "mobility": 0.9906102264,
-        "light_strength_lower": 0.9754543246,
-        "cardio_moderate": 0.9529400443,
-        "strength": 0.6257523422,
-        "full_body_intense": 0.3750653534
+        "recovery": 0.694869143,
+        "mobility": 0.6096823499,
+        "light_strength_lower": 0.9520546126,
+        "cardio_moderate": 0.6461386399,
+        "strength": 0.2711938111,
+        "full_body_intense": 0.0115164159
       },
       "chosen_arm": "recovery"
     },
@@ -2656,12 +2656,12 @@
         "cardio_moderate"
       ],
       "scores": {
-        "recovery": 0.424411693,
-        "mobility": 0.5737797463,
-        "light_strength_lower": 0.8722060742,
-        "cardio_moderate": 1.0170655666,
-        "strength": 1.0574126897,
-        "full_body_intense": 0.9034975916
+        "recovery": 0.4232801065,
+        "mobility": 0.7245841504,
+        "light_strength_lower": 0.7214745067,
+        "cardio_moderate": 0.7816692737,
+        "strength": 0.828302415,
+        "full_body_intense": 0.5514997705
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -2707,12 +2707,12 @@
         "cardio_moderate"
       ],
       "scores": {
-        "recovery": 0.6287661209,
-        "mobility": 0.8034090806,
-        "light_strength_lower": 1.010567556,
-        "cardio_moderate": 1.0504462957,
-        "strength": 0.8845952568,
-        "full_body_intense": 0.6856604028
+        "recovery": 0.4942090069,
+        "mobility": 0.5748730436,
+        "light_strength_lower": 0.5965068591,
+        "cardio_moderate": 0.7979691107,
+        "strength": 0.5006904378,
+        "full_body_intense": 0.270613505
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -2755,12 +2755,12 @@
         "recovery"
       ],
       "scores": {
-        "recovery": 0.5178242456,
-        "mobility": 0.6424556842,
-        "light_strength_lower": 0.7802180536,
-        "cardio_moderate": 0.8135766296,
-        "strength": 0.7078767847,
-        "full_body_intense": 0.5679306828
+        "recovery": 0.7441376683,
+        "mobility": 0.999552151,
+        "light_strength_lower": 0.4604201245,
+        "cardio_moderate": 0.5155979009,
+        "strength": 0.4667694866,
+        "full_body_intense": 0.342637677
       },
       "chosen_arm": "recovery"
     },
@@ -2803,12 +2803,12 @@
         "recovery"
       ],
       "scores": {
-        "recovery": 0.9413519464,
-        "mobility": 1.0756649159,
-        "light_strength_lower": 1.1219382171,
-        "cardio_moderate": 1.0144306593,
-        "strength": 0.7185103455,
-        "full_body_intense": 0.4279197707
+        "recovery": 0.5323576638,
+        "mobility": 0.6485845985,
+        "light_strength_lower": 0.6234335015,
+        "cardio_moderate": 0.9916208622,
+        "strength": 0.3461756738,
+        "full_body_intense": 0.0589618858
       },
       "chosen_arm": "recovery"
     },
@@ -2854,12 +2854,12 @@
         "cardio_moderate"
       ],
       "scores": {
-        "recovery": 0.5507694204,
-        "mobility": 0.7332509249,
-        "light_strength_lower": 0.9679297144,
-        "cardio_moderate": 1.1012613668,
-        "strength": 1.0081649009,
-        "full_body_intense": 0.8562953091
+        "recovery": 0.7093432175,
+        "mobility": 0.6349368384,
+        "light_strength_lower": 0.6042549033,
+        "cardio_moderate": 0.7981551293,
+        "strength": 0.7199769331,
+        "full_body_intense": 0.3700143361
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -2903,12 +2903,12 @@
         "mobility"
       ],
       "scores": {
-        "recovery": 0.2890414639,
-        "mobility": 0.404748306,
-        "light_strength_lower": 0.6506886937,
-        "cardio_moderate": 0.7972589515,
-        "strength": 0.9014091776,
-        "full_body_intense": 0.7983607343
+        "recovery": 0.6254793114,
+        "mobility": 1.0621785336,
+        "light_strength_lower": 0.4986819962,
+        "cardio_moderate": 0.5009263591,
+        "strength": 0.6147229317,
+        "full_body_intense": 0.5703776786
       },
       "chosen_arm": "mobility"
     },
@@ -2956,12 +2956,12 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.6901780517,
-        "mobility": 0.8427006397,
-        "light_strength_lower": 1.0021486917,
-        "cardio_moderate": 1.0593463009,
-        "strength": 0.8903039875,
-        "full_body_intense": 0.6883621865
+        "recovery": 0.5164347463,
+        "mobility": 0.5556880499,
+        "light_strength_lower": 0.6272401175,
+        "cardio_moderate": 0.8145989005,
+        "strength": 0.5170718991,
+        "full_body_intense": 0.2479818974
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -3009,12 +3009,12 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.5542442572,
-        "mobility": 0.7242887496,
-        "light_strength_lower": 0.9365012785,
-        "cardio_moderate": 1.0857864501,
-        "strength": 0.9981200237,
-        "full_body_intense": 0.8454946465
+        "recovery": 0.5444692608,
+        "mobility": 0.6781543215,
+        "light_strength_lower": 0.5197965131,
+        "cardio_moderate": 0.708246365,
+        "strength": 0.4791824354,
+        "full_body_intense": 0.2131526303
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -3058,14 +3058,14 @@
         "mobility"
       ],
       "scores": {
-        "recovery": 0.6124140488,
-        "mobility": 0.7508180653,
-        "light_strength_lower": 0.8688889557,
-        "cardio_moderate": 1.0146459231,
-        "strength": 0.8315454373,
-        "full_body_intense": 0.6678403494
+        "recovery": 0.7372676901,
+        "mobility": 0.5041934374,
+        "light_strength_lower": 0.9124462233,
+        "cardio_moderate": 0.5240475219,
+        "strength": 0.4144162737,
+        "full_body_intense": 0.1933596717
       },
-      "chosen_arm": "mobility"
+      "chosen_arm": "recovery"
     },
     {
       "context": {
@@ -3106,12 +3106,12 @@
         "recovery"
       ],
       "scores": {
-        "recovery": 0.462696661,
-        "mobility": 0.6615446118,
-        "light_strength_lower": 0.9648259339,
-        "cardio_moderate": 1.0926634583,
-        "strength": 1.0102250473,
-        "full_body_intense": 0.849102457
+        "recovery": 0.5166798751,
+        "mobility": 0.3157304864,
+        "light_strength_lower": 0.6152771804,
+        "cardio_moderate": 0.8182747725,
+        "strength": 0.606710924,
+        "full_body_intense": 0.4626014079
       },
       "chosen_arm": "recovery"
     },
@@ -3159,14 +3159,14 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.2420400785,
-        "mobility": 0.3567180482,
-        "light_strength_lower": 0.709956733,
-        "cardio_moderate": 0.9218239913,
-        "strength": 1.1363829115,
-        "full_body_intense": 1.0970823234
+        "recovery": 0.3382190125,
+        "mobility": 1.0096461486,
+        "light_strength_lower": 0.5859979182,
+        "cardio_moderate": 0.5803141287,
+        "strength": 0.8070394011,
+        "full_body_intense": 0.810861195
       },
-      "chosen_arm": "strength"
+      "chosen_arm": "mobility"
     },
     {
       "context": {
@@ -3212,12 +3212,12 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.6531686355,
-        "mobility": 0.7868081936,
-        "light_strength_lower": 0.9550070753,
-        "cardio_moderate": 1.0365144681,
-        "strength": 0.9266556574,
-        "full_body_intense": 0.7409174916
+        "recovery": 0.5676500437,
+        "mobility": 0.7308239984,
+        "light_strength_lower": 0.6688253579,
+        "cardio_moderate": 0.8201896883,
+        "strength": 0.6511900454,
+        "full_body_intense": 0.2434152518
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -3265,12 +3265,12 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.7011426156,
-        "mobility": 0.860678685,
-        "light_strength_lower": 1.0202611756,
-        "cardio_moderate": 1.0677346834,
-        "strength": 0.893013734,
-        "full_body_intense": 0.6956449879
+        "recovery": 0.6882067419,
+        "mobility": 0.6926747554,
+        "light_strength_lower": 0.618832631,
+        "cardio_moderate": 0.8389254742,
+        "strength": 0.6018707862,
+        "full_body_intense": 0.2434239746
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -3313,12 +3313,12 @@
         "recovery"
       ],
       "scores": {
-        "recovery": 1.14326258,
-        "mobility": 1.2455364138,
-        "light_strength_lower": 1.1872442139,
-        "cardio_moderate": 1.0303454249,
-        "strength": 0.514346322,
-        "full_body_intense": 0.2272861656
+        "recovery": 0.7913853359,
+        "mobility": 0.6051826475,
+        "light_strength_lower": 0.6515223192,
+        "cardio_moderate": 0.828311572,
+        "strength": 0.1834778084,
+        "full_body_intense": -0.1946629434
       },
       "chosen_arm": "recovery"
     },
@@ -3361,12 +3361,12 @@
         "recovery"
       ],
       "scores": {
-        "recovery": 0.4918127973,
-        "mobility": 0.68859674,
-        "light_strength_lower": 0.9849267132,
-        "cardio_moderate": 1.0893871487,
-        "strength": 0.9917734492,
-        "full_body_intense": 0.8312675391
+        "recovery": 0.6304615561,
+        "mobility": 0.3417824499,
+        "light_strength_lower": 0.6988629113,
+        "cardio_moderate": 0.891587148,
+        "strength": 0.8159880134,
+        "full_body_intense": 0.5145291575
       },
       "chosen_arm": "recovery"
     },
@@ -3411,12 +3411,12 @@
         "light_strength_lower"
       ],
       "scores": {
-        "recovery": 0.7874345404,
-        "mobility": 0.8941281267,
-        "light_strength_lower": 0.9126689924,
-        "cardio_moderate": 0.9663907033,
-        "strength": 0.6992993198,
-        "full_body_intense": 0.4961174289
+        "recovery": 0.7129079549,
+        "mobility": 0.7136306255,
+        "light_strength_lower": 0.9244035301,
+        "cardio_moderate": 0.5417081534,
+        "strength": 0.3363002162,
+        "full_body_intense": -0.0085879716
       },
       "chosen_arm": "light_strength_lower"
     },
@@ -3460,12 +3460,12 @@
         "mobility"
       ],
       "scores": {
-        "recovery": 0.6262488145,
-        "mobility": 0.7417474756,
-        "light_strength_lower": 0.837958864,
-        "cardio_moderate": 0.9655846933,
-        "strength": 0.8373631885,
-        "full_body_intense": 0.6551234048
+        "recovery": 0.5950981737,
+        "mobility": 0.7137874749,
+        "light_strength_lower": 0.9078137586,
+        "cardio_moderate": 0.5433718796,
+        "strength": 0.3795069823,
+        "full_body_intense": 0.1415598193
       },
       "chosen_arm": "mobility"
     },
@@ -3510,12 +3510,12 @@
         "cardio_moderate"
       ],
       "scores": {
-        "recovery": 0.6747886082,
-        "mobility": 0.8011920882,
-        "light_strength_lower": 0.9971733453,
-        "cardio_moderate": 1.038702794,
-        "strength": 0.7974886791,
-        "full_body_intense": 0.7142367437
+        "recovery": 0.5067589986,
+        "mobility": 0.5930039446,
+        "light_strength_lower": 0.4053477733,
+        "cardio_moderate": 0.6507396461,
+        "strength": 0.4906757946,
+        "full_body_intense": 0.1443070825
       },
       "chosen_arm": "cardio_moderate"
     },
@@ -3559,12 +3559,12 @@
         "mobility"
       ],
       "scores": {
-        "recovery": -0.0108208083,
-        "mobility": 0.118588006,
-        "light_strength_lower": 0.5090857055,
-        "cardio_moderate": 0.8158398394,
-        "strength": 1.1499764933,
-        "full_body_intense": 1.1152779565
+        "recovery": 0.6647556495,
+        "mobility": 1.1115674556,
+        "light_strength_lower": 0.4798678725,
+        "cardio_moderate": 0.4992939972,
+        "strength": 0.8204041895,
+        "full_body_intense": 0.7609500903
       },
       "chosen_arm": "mobility"
     },
@@ -3611,14 +3611,14 @@
         "full_body_intense"
       ],
       "scores": {
-        "recovery": 0.5336206297,
-        "mobility": 0.651574002,
-        "light_strength_lower": 0.8680774347,
-        "cardio_moderate": 0.928912158,
-        "strength": 0.8919994709,
-        "full_body_intense": 0.766720355
+        "recovery": 0.2195085032,
+        "mobility": 0.7721042772,
+        "light_strength_lower": 0.4357127367,
+        "cardio_moderate": 0.5669783901,
+        "strength": 0.1761015798,
+        "full_body_intense": 0.4736378843
       },
-      "chosen_arm": "cardio_moderate"
+      "chosen_arm": "mobility"
     },
     {
       "context": {
@@ -3662,15 +3662,14 @@
         "cardio_moderate"
       ],
       "scores": {
-        "recovery": 0.3191318294,
-        "mobility": 0.5046614129,
-        "light_strength_lower": 0.8591767208,
-        "cardio_moderate": 1.0630004266,
-        "strength": 1.1402205943,
-        "full_body_intense": 1.0157694871
+        "recovery": 0.4739587505,
+        "mobility": 0.6225063843,
+        "light_strength_lower": 0.6232295006,
+        "cardio_moderate": 0.7876075555,
+        "strength": 0.7993639152,
+        "full_body_intense": 0.5294847912
       },
       "chosen_arm": "cardio_moderate"
     }
-  ],
-  "artifact_path": "assets/policy.json"
+  ]
 }

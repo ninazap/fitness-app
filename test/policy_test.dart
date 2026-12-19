@@ -75,7 +75,10 @@ void main() {
 
     test('tampered-файл не проходит проверку checksum', () {
       final raw = File('assets/policy.json').readAsStringSync();
-      final tampered = raw.replaceFirst('"version":1', '"version":2');
+      final tampered = raw.replaceFirst(
+        '"version":${artifact.version}',
+        '"version":${artifact.version + 1}',
+      );
       expect(() => PolicyArtifact.parse(tampered), throwsFormatException);
     });
 

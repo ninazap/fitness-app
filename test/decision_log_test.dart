@@ -16,6 +16,7 @@ void main() {
     await app.init();
     expect(app.catalog, isNotEmpty, reason: 'каталог должен загрузиться из assets');
     expect(app.policy, isNotNull, reason: 'assets/policy.json должен загрузиться и пройти checksum');
+    expect(app.setRecMode('shadow'), isNull, reason: 'тест проверяет именно shadow-логирование');
 
     app.onboarded = true;
     app.name = 'Тест';
